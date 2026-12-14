@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aam Way — The AM Universe: Zoomable Living Wiki-Book &amp; Encyclopedia</title>
+<meta name="description" content="Explore the zoomable AM / ĀM Universe connecting 48+ concepts across all 7 Editions of Aam Way, with Upline-to-Downline flow, Guided Tour, Google Translate, 60+ Book Catalog, and universal PDF/DOCX/TXT reader.">
+<!-- Mozilla PDF.js for client-side universal PDF extraction -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root {
+  --bg: #fbf7ef;
+  --card: #fffdf8;
+  --ink: #2a2118;
+  --mute: #6b5d4d;
+  --line: #e6dccb;
+  --acc: #d9731a;
+  --acc-soft: rgba(217, 115, 26, 0.12);
+  --acc2: #2f7d5b;
+  --acc2-soft: rgba(47, 125, 91, 0.11);
+  --soft: #f3e7d2;
+  --shadow: 0 8px 28px rgba(42, 33, 24, 0.08);
+  --radius: 14px;
+  --topbar-h: 54px;
+}
+[data-theme="sepia"] {
+  --bg: #f4ecd8;
+  --card: #faf3e0;
+  --ink: #382b1e;
+  --mute: #715f4c;
+  --line: #dfd2b5;
+  --acc: #b85d12;
+  --acc-soft: rgba(184, 93, 18, 0.14);
+  --acc2: #256649;
+  --acc2-soft: rgba(37, 102, 73, 0.12);
+  --soft: #eadcc0;
+  --shadow: 0 8px 28px rgba(56, 43, 30, 0.1);
+}
+[data-theme="dark"] {
+  --bg: #171411;
+  --card: #211c17;
+  --ink: #f1e8da;
+  --mute: #b0a28f;
+  --line: #382f25;
+  --acc: #f0963f;
+  --acc-soft: rgba(240, 150, 63, 0.16);
+  --acc2: #5fc08f;
+  --acc2-soft: rgba(95, 192, 143, 0.15);
+  --soft: #2b231b;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Malayalam", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  top: 0 !important;
+  position: static !important;
+}
+h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
+a { color: var(--acc); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, select, input, textarea { font-family: inherit; color: inherit; }
+
+/* Google Translate cleanup */
+.translate-box { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#google_translate_element .goog-te-gadget { font-size: .68rem !important; line-height: 1.2; color: var(--mute); }
+#google_translate_element select.goog-te-combo {
+  margin: 0; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--card); color: inherit; font-size: .8rem; max-width: 185px; cursor: pointer;
+}
+iframe.goog-te-banner-frame, .goog-te-banner-frame.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+/* Top Sticky Toolbar */
+.topbar {
+  position: sticky; top: 0; z-index: 45; min-height: var(--topbar-h);
+  background: var(--card); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 6px 12px; flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.topbar-left, .topbar-center, .topbar-right {
+  display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap;
+}
+.brand-pill {
+  display: flex; align-items: center; gap: 7px; font-family: Georgia, serif;
+  font-weight: 700; font-size: 1rem; color: var(--ink); white-space: nowrap;
+  padding: 4px 6px; border-radius: 10px; cursor: pointer;
+}
+.brand-dot {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+  color: #fff; display: grid; place-items: center; font-size: 0.8rem;
+  font-family: Georgia, serif; font-weight: 800; flex-shrink: 0;
+}
+.view-pills {
+  display: inline-flex; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 99px; padding: 3px; gap: 3px;
+}
+.view-pill {
+  border: none; background: transparent; color: var(--mute);
+  font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 99px;
+  cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+}
+.view-pill:hover { color: var(--ink); }
+.view-pill.active {
+  background: var(--card); color: var(--acc);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+}
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 34px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+}
+.icon-btn:hover { background: var(--soft); border-color: var(--acc); }
+.icon-btn.primary { background: var(--acc); color: #fff; border-color: var(--acc); }
+.icon-btn.primary:hover { filter: brightness(1.06); }
+.icon-btn.green { background: var(--acc2); color: #fff; border-color: var(--acc2); }
+.icon-btn.active { background: var(--acc-soft); border-color: var(--acc); color: var(--acc); }
+.icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.lbl-hide-sm { display: inline; }
+@media (max-width: 820px) {
+  .lbl-hide-sm { display: none; }
+  .icon-btn { padding: 0 8px; }
+  .view-pill { padding: 5px 9px; font-size: 0.76rem; }
+}
+
+/* Sub-toolbar */
+.subbar {
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: 6px 12px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 8px;
+}
+.subbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Sidebar Drawer */
+.sidebar-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 55;
+}
+.sidebar-backdrop.open { display: block; }
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: min(330px, 90vw);
+  background: var(--card); border-right: 1px solid var(--line);
+  padding: 14px 12px 40px; overflow-y: auto; z-index: 60;
+  transform: translateX(-105%); transition: transform 0.22s ease;
+  box-shadow: var(--shadow);
+}
+.sidebar.open { transform: translateX(0); }
+.nav-search {
+  width: 100%; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); font-size: 0.85rem; margin-bottom: 12px;
+}
+.ed-group { margin-bottom: 14px; }
+.ed-title {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--acc2); font-weight: 750; padding: 4px 8px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.chap-btn {
+  display: block; width: 100%; text-align: left; border: none; background: transparent;
+  padding: 7px 10px; border-radius: 9px; font-size: 0.84rem; color: var(--ink);
+  cursor: pointer; line-height: 1.35; margin-bottom: 2px;
+}
+.chap-btn:hover { background: var(--soft); }
+.chap-btn.active { background: var(--acc-soft); color: var(--acc); font-weight: 700; }
+.chap-btn small { display: block; font-size: 0.72rem; color: var(--mute); font-weight: 400; }
+
+/* ==================== VIEW 1: AM UNIVERSE GRAPHICAL EXPLORER ==================== */
+.view-section { display: none; }
+.view-section.active { display: block; }
+
+.am-universe-wrap {
+  max-width: 1440px; margin: 0 auto; padding: 12px 14px 28px;
+}
+.map-controls-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 10px;
+}
+.map-mode-tabs {
+  display: inline-flex; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 99px; padding: 3px; gap: 3px; flex-wrap: wrap;
+}
+.map-mode-btn {
+  border: none; background: transparent; color: var(--mute); font-size: 0.78rem;
+  font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer;
+}
+.map-mode-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 5px rgba(0,0,0,0.08); }
+.map-search-box {
+  display: flex; align-items: center; gap: 6px; flex: 1; max-width: 340px; min-width: 200px;
+}
+.map-search-box input {
+  width: 100%; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line);
+  background: var(--card); font-size: 0.84rem;
+}
+.cat-chips {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+  scrollbar-width: thin;
+}
+.cat-chip {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 0.75rem; font-weight: 650; padding: 4px 11px; border-radius: 99px;
+  cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+  transition: all 0.15s;
+}
+.cat-chip .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.cat-chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.canvas-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 235px);
+  min-height: 490px;
+  background: radial-gradient(circle at 50% 50%, var(--card) 0%, var(--bg) 78%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.canvas-stage.fullscreen {
+  position: fixed; inset: 0; height: 100vh !important; border-radius: 0; z-index: 75;
+}
+.canvas-stage svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.canvas-stage svg:active { cursor: grabbing; }
+
+.map-float-zoom {
+  position: absolute; top: 12px; right: 12px; z-index: 10;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.map-float-zoom .icon-btn {
+  width: 36px; height: 36px; padding: 0; font-size: 1rem;
+  background: var(--card); box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.map-legend {
+  position: absolute; bottom: 12px; left: 12px; z-index: 10;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 7px 12px; font-size: 0.74rem; color: var(--mute);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06); max-width: calc(100% - 24px);
+}
+.leg-item { display: inline-flex; align-items: center; gap: 5px; }
+.leg-line { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+
+/* Guided AM Tour Bar */
+.tour-bar {
+  display: none; position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%);
+  z-index: 15; width: min(680px, calc(100% - 24px));
+  background: var(--card); border: 2px solid var(--acc); border-radius: 16px;
+  padding: 12px 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+.tour-bar.open { display: block; }
+.tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.tour-step-badge { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--acc); }
+.tour-title { font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; }
+.tour-desc { font-size: 0.85rem; color: var(--mute); margin: 0 0 10px; line-height: 1.45; }
+.tour-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* SVG Interactive Styling */
+.am-node { cursor: pointer; transition: opacity 0.22s ease; }
+.am-node circle.node-dot { transition: r 0.15s ease, stroke-width 0.15s ease; }
+.am-node:hover circle.node-dot { stroke-width: 3; }
+.am-node.dimmed { opacity: 0.22; }
+.am-edge { transition: opacity 0.22s ease, stroke-width 0.22s ease; }
+.am-edge.dimmed { opacity: 0.08; }
+.am-edge.hl-up { stroke: #d9731a !important; stroke-opacity: 0.95 !important; stroke-width: 2.6 !important; }
+.am-edge.hl-down { stroke: #2f7d5b !important; stroke-opacity: 0.95 !important; stroke-width: 2.6 !important; }
+.am-edge.hl-cross { stroke: #0284c7 !important; stroke-opacity: 0.9 !important; stroke-width: 2 !important; stroke-dasharray: 5 4 !important; }
+
+/* ==================== SLIDE-OVER AM NODE & WIKI INSPECTOR ==================== */
+.inspector-panel {
+  position: fixed; right: 0; top: var(--topbar-h); bottom: 0;
+  width: min(440px, 96vw); background: var(--card); border-left: 1px solid var(--line);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.16); z-index: 82;
+  transform: translateX(105%); transition: transform 0.22s ease;
+  display: flex; flex-direction: column;
+}
+.inspector-panel.open { transform: translateX(0); }
+.insp-head {
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.insp-cat { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; display: inline-block; padding: 2px 8px; border-radius: 99px; margin-bottom: 4px; }
+.insp-head h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+.insp-tabs { display: flex; border-bottom: 1px solid var(--line); background: var(--bg); }
+.insp-tab {
+  flex: 1; border: none; background: transparent; padding: 9px 6px;
+  font-size: 0.76rem; font-weight: 700; color: var(--mute); cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.insp-tab.active { color: var(--acc); border-bottom-color: var(--acc); background: var(--card); }
+.insp-body { flex: 1; overflow-y: auto; padding: 16px; font-size: 0.9rem; }
+.insp-box {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 10px;
+}
+.insp-box b { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--acc2); margin-bottom: 3px; }
+.conn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.conn-chip {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 99px;
+  cursor: pointer; transition: all 0.15s;
+}
+.conn-chip:hover { border-color: var(--acc); background: var(--acc-soft); color: var(--acc); }
+.wiki-thumb { width: 100%; max-height: 155px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--line); }
+
+/* ==================== VIEW 2: BOOK READER ==================== */
+.reader-main { max-width: 900px; margin: 0 auto; padding: 20px 18px 80px; }
+.chapter-header { border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
+.chapter-kicker {
+  display: inline-block; font-size: 0.75rem; font-weight: 750; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--acc2); background: var(--acc2-soft);
+  padding: 3px 10px; border-radius: 99px; margin-bottom: 8px;
+}
+.chapter-header h1 { font-size: clamp(1.5rem, 4.2vw, 2.2rem); line-height: 1.2; margin: 0 0 8px; }
+.chapter-subtitle { color: var(--mute); font-size: 0.96rem; margin: 0; }
+.para-block {
+  position: relative; margin-bottom: 16px; padding: 10px 12px; border-radius: 12px;
+  transition: background 0.15s;
+}
+.para-block:hover { background: rgba(217, 115, 26, 0.04); }
+.para-block.hl { background: rgba(250, 204, 21, 0.22); box-shadow: inset 3px 0 0 #eab308; }
+.para-note { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--acc2); background: var(--soft); border-radius: 8px; font-size: .86rem; white-space: pre-wrap; }
+.para-tools { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; opacity: 0.75; }
+.para-block:hover .para-tools { opacity: 1; }
+.pt-btn {
+  border: 1px solid var(--line); background: var(--card); color: var(--mute);
+  font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 99px; cursor: pointer;
+}
+.pt-btn:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
+.quote-box {
+  border-left: 4px solid var(--acc); background: var(--soft); padding: 14px 18px;
+  border-radius: 0 12px 12px 0; font-family: Georgia, serif; font-style: italic; font-size: 1.04rem; margin: 8px 0;
+}
+.wiki-term {
+  border-bottom: 2px dotted var(--acc2); cursor: pointer; padding: 0 1px; border-radius: 3px;
+}
+.wiki-term:hover { background: var(--acc2-soft); color: var(--acc2); }
+.chap-footer-nav {
+  display: flex; justify-content: space-between; gap: 10px; margin-top: 28px;
+  padding-top: 16px; border-top: 1px solid var(--line);
+}
+mark.sr { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 2px; }
+.search-chip {
+  display: inline-flex; gap: 8px; align-items: center; margin-bottom: 12px;
+  padding: 5px 10px; border-radius: 99px; background: #fef3c7; border: 1px solid #fcd34d;
+  font-size: .82rem; color: #78350f;
+}
+
+/* Interactive 7-Sale Calculator */
+.widget-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; margin: 18px 0; box-shadow: var(--shadow);
+}
+.widget-card h3 { margin: 0 0 8px; color: var(--acc); font-size: 1.1rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 12px 0; }
+.calc-field label { display: block; font-size: 0.76rem; color: var(--mute); font-weight: 600; margin-bottom: 4px; }
+.calc-field input {
+  width: 100%; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--bg); font-size: 0.92rem; font-weight: 700;
+}
+.calc-result {
+  background: var(--acc2-soft); border: 1px solid var(--acc2); border-radius: 10px;
+  padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+}
+.calc-stat b { display: block; font-size: 1.2rem; color: var(--acc2); }
+.calc-stat span { font-size: 0.75rem; color: var(--mute); }
+
+/* ==================== VIEW 3: 60+ BOOK CATALOG ==================== */
+.catalog-wrap { max-width: 1220px; margin: 0 auto; padding: 18px 16px 60px; }
+.catalog-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.catalog-controls input, .catalog-controls select {
+  padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card); font-size: 0.85rem;
+}
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.book-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+}
+.book-card .bk-cat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--acc2); font-weight: 700; }
+.book-card h4 { margin: 2px 0; font-family: Georgia, serif; font-size: 0.95rem; line-height: 1.3; }
+.book-card .bk-auth { font-size: 0.78rem; color: var(--mute); }
+.book-card .bk-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 7px; border-top: 1px solid var(--line); }
+.asin-badge { font-family: monospace; font-size: 0.76rem; background: var(--soft); padding: 2px 6px; border-radius: 6px; color: var(--acc); font-weight: 700; }
+
+/* Modals */
+.modal-bg {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  z-index: 90; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  width: min(640px, 100%); max-height: 90vh; display: flex; flex-direction: column;
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.modal-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-head h3 { margin: 0; font-size: 1.1rem; }
+.modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+.dropzone {
+  border: 2px dashed var(--acc2); background: var(--acc2-soft); border-radius: 14px;
+  padding: 26px 16px; text-align: center; cursor: pointer;
+}
+.dropzone:hover { background: var(--soft); }
+.progress-bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 10px 0; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--acc), var(--acc2)); transition: width 0.2s; }
+.sr-item {
+  display: block; width: 100%; text-align: left; padding: 9px 11px; margin-bottom: 7px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+  color: inherit; cursor: pointer; font-size: .85rem;
+}
+.sr-item:hover { border-color: var(--acc); background: var(--acc-soft); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(90px);
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 99px;
+  font-size: 0.84rem; font-weight: 600; z-index: 120; transition: transform 0.25s ease;
+  box-shadow: var(--shadow); max-width: 92vw; text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+@media print {
+  .topbar, .subbar, .sidebar, .sidebar-backdrop, .inspector-panel, .modal-bg, .para-tools, .chap-footer-nav, .toast, #am-universe-view, #catalog-view { display: none !important; }
+  #reader-view { display: block !important; }
+  body, .reader-main { background: #fff !important; color: #111 !important; max-width: 100% !important; padding: 0 !important; }
+  .print-all-container { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Top Toolbar -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="btn-drawer" title="Chapters &amp; Uploaded Library">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span class="lbl-hide-sm">Chapters</span>
+    </button>
+    <div class="brand-pill" id="btn-home" title="Aam Way — The AM Universe">
+      <span class="brand-dot">Ām</span>
+      <span>Aam Way</span>
+    </div>
+  </div>
+
+  <div class="topbar-center">
+    <div class="view-pills" role="tablist" aria-label="Primary Views">
+      <button type="button" class="view-pill active" data-view="am-universe-view">🌌 AM Universe Map</button>
+      <button type="button" class="view-pill" data-view="reader-view">📖 Read Book (Ed. I–VII)</button>
+      <button type="button" class="view-pill" data-view="catalog-view">🛒 60+ Book Catalog</button>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <button type="button" class="icon-btn green" id="btn-upload" title="Upload PDF, DOCX, TXT, MD or Paste Text">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      <span class="lbl-hide-sm">Upload</span>
+    </button>
+    <button type="button" class="icon-btn" id="btn-listen" title="Listen (Text-to-Speech)">
+      <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <span class="lbl-hide-sm" id="listen-lbl">Listen</span>
+    </button>
+    <button type="button" class="icon-btn" id="btn-search" title="Search &amp; Notes (shortcut: /)">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span class="lbl-hide-sm">Search</span>
+    </button>
+    <button type="button" class="icon-btn" id="btn-export" title="Export PDF or Markdown">
+      <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span class="lbl-hide-sm">Export</span>
+    </button>
+    <button type="button" class="icon-btn" id="btn-theme" title="Switch Theme: Light / Sepia / Dark">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Sub-Toolbar: Google Translate + Quick Tools -->
+<div class="subbar">
+  <div class="subbar-group">
+    <div class="translate-box notranslate" title="Translate this entire page with Google Translate (25+ languages)">
+      <span aria-hidden="true">🌐</span>
+      <div id="google_translate_element"></div>
+      <button type="button" class="icon-btn" id="btn-show-original" style="height:30px;font-size:.76rem;">↺ Original</button>
+    </div>
+  </div>
+  <div class="subbar-group">
+    <button type="button" class="icon-btn" id="btn-10x-scan" style="height:30px;font-size:.76rem;" title="Auto-discover concepts in current chapter or uploaded PDF">🔍 10x Scan</button>
+    <button type="button" class="icon-btn primary" id="btn-export-svg" style="height:30px;font-size:.76rem;" title="Download high-res SVG of the AM Universe Map">⬇️ Export SVG Map</button>
+  </div>
+</div>
+
+<!-- Left Chapters Drawer -->
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<aside class="sidebar" id="sidebar" aria-label="Chapters and Uploaded Library">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <strong class="serif" style="font-size:1.05rem;">📚 Aam Way Library</strong>
+    <button type="button" class="icon-btn" id="close-sidebar" style="height:28px;padding:0 8px;">✕</button>
+  </div>
+  <input type="search" id="nav-search" class="nav-search" placeholder="Filter 7 Editions or uploaded PDF...">
+  <div id="nav-list"></div>
+</aside>
+
+<!-- ==================== VIEW 1: AM / ĀM UNIVERSE GRAPHICAL EXPLORER ==================== -->
+<section class="view-section active" id="am-universe-view">
+  <div class="am-universe-wrap">
+    <div class="map-controls-bar">
+      <div class="map-mode-tabs" role="group" aria-label="Map Layout Mode">
+        <button type="button" class="map-mode-btn active" data-mapmode="radial">🌌 Radial AM Sunburst</button>
+        <button type="button" class="map-mode-btn" data-mapmode="pyramid">🔺 Upline ⇅ AM ⇅ Downline</button>
+        <button type="button" class="map-mode-btn" data-mapmode="books">📚 Book Catalog Constellation</button>
+      </div>
+      <div class="map-search-box">
+        <input type="search" id="map-search" placeholder="Find AM word (ama, yam, aum, army, upline)..." aria-label="Search AM Universe nodes">
+      </div>
+      <button type="button" class="icon-btn primary" id="btn-start-tour">▶ Guided AM Tour</button>
+    </div>
+
+    <!-- 8 Constellation Category Chips -->
+    <div class="cat-chips" id="cat-chips"></div>
+
+    <!-- Interactive Zoomable SVG Stage -->
+    <div class="canvas-stage" id="canvas-stage">
+      <div class="map-float-zoom">
+        <button type="button" class="icon-btn" id="mz-in" title="Zoom In (+)">＋</button>
+        <button type="button" class="icon-btn" id="mz-out" title="Zoom Out (-)">－</button>
+        <button type="button" class="icon-btn" id="mz-fit" title="Fit / Reset (0)">⤾</button>
+        <button type="button" class="icon-btn" id="mz-full" title="Toggle Fullscreen">⛶</button>
+      </div>
+
+      <div id="svg-host" style="width:100%;height:100%;"></div>
+
+      <!-- Guided AM Tour Narration Overlay -->
+      <div class="tour-bar" id="tour-bar">
+        <div class="tour-head">
+          <span class="tour-step-badge" id="tour-step">Stop 1 of 10</span>
+          <button type="button" class="icon-btn" id="tour-exit" style="height:26px;padding:0 8px;font-size:.74rem;">✕ Exit</button>
+        </div>
+        <div class="tour-title" id="tour-title"></div>
+        <p class="tour-desc" id="tour-desc"></p>
+        <div class="tour-btns">
+          <button type="button" class="icon-btn" id="tour-prev" style="height:30px;">← Prev</button>
+          <button type="button" class="icon-btn" id="tour-pause" style="height:30px;">⏸ Pause</button>
+          <button type="button" class="icon-btn primary" id="tour-next" style="height:30px;">Next Stop →</button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="map-legend">
+        <span><strong>Tip:</strong> Scroll/pinch to zoom · Drag to pan · Click any node to trace Upline &amp; Downline</span>
+        <span class="leg-item"><span class="leg-line" style="background:#d9731a;"></span>Upline</span>
+        <span class="leg-item"><span class="leg-line" style="background:#2f7d5b;"></span>Downline</span>
+        <span class="leg-item"><span class="leg-line" style="background:#0284c7;"></span>Cross-Line</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 2: COMPLETE 7-EDITION BOOK READER ==================== -->
+<section class="view-section" id="reader-view">
+  <main class="reader-main" id="reader-main">
+    <div id="reader-content"></div>
+    <div class="chap-footer-nav" id="chap-footer-nav"></div>
+  </main>
+</section>
+
+<!-- ==================== VIEW 3: 60+ BOOK CATALOG ==================== -->
+<section class="view-section" id="catalog-view">
+  <div class="catalog-wrap">
+    <h1 class="serif" style="margin:0 0 6px;">📚 Complete Earth Journalist &amp; Thought Scientist Catalog</h1>
+    <p style="color:var(--mute);margin:0 0 14px;font-size:.92rem;">Switch your Amazon country below to rewrite every link live. Free open-access hubs:
+      <a href="https://krishnabhearth-svg.github.io/ammason/" target="_blank" rel="noopener">Amma-Son Free Edition ↗</a> ·
+      <a href="https://kids.miraheze.org" target="_blank" rel="noopener">kids.miraheze.org ↗</a> ·
+      <a href="https://www.youtube.com/@lovetalksjournalism" target="_blank" rel="noopener">@lovetalksjournalism ↗</a>
+    </p>
+    <div class="catalog-controls">
+      <input type="search" id="cat-search" placeholder="Search 60+ titles, author, or ASIN..." style="flex:1;min-width:200px;">
+      <select id="cat-filter"></select>
+      <select id="cat-country"></select>
+    </div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </div>
+</section>
+
+<!-- Slide-Over AM Node & Wiki Inspector -->
+<aside class="inspector-panel" id="inspector-panel" aria-label="AM Node Inspector">
+  <div class="insp-head">
+    <div>
+      <span class="insp-cat" id="insp-cat">AM Core</span>
+      <h3 id="insp-title">AM / ĀM</h3>
+    </div>
+    <button type="button" class="icon-btn" id="close-inspector" style="height:30px;padding:0 8px;">✕</button>
+  </div>
+  <div class="insp-tabs">
+    <button type="button" class="insp-tab active" data-itab="overview">AM Insight</button>
+    <button type="button" class="insp-tab" data-itab="wiki">Wikipedia</button>
+    <button type="button" class="insp-tab" data-itab="books">Books</button>
+  </div>
+  <div class="insp-body" id="insp-body"></div>
+</aside>
+
+<!-- Upload PDF / DOCX / TXT Modal -->
+<div class="modal-bg" id="modal-upload" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📄 Upload Any PDF, Word, Text or Paste Notes</h3>
+      <button type="button" class="icon-btn" data-close="modal-upload" style="height:30px;padding:0 8px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="map-mode-tabs" style="margin-bottom:14px;">
+        <button type="button" class="map-mode-btn active" id="tab-up-file">Upload File</button>
+        <button type="button" class="map-mode-btn" id="tab-up-paste">Paste Text</button>
+      </div>
+      <div id="panel-up-file">
+        <div class="dropzone" id="file-dropzone">
+          <div style="font-size:2rem;margin-bottom:6px;">📚</div>
+          <strong>Click to choose PDF, DOCX, TXT, MD or HTML (or drag &amp; drop)</strong>
+          <p style="margin:6px 0 0;font-size:.83rem;color:var(--mute);">100% client-side in your browser. Saved locally in IndexedDB so your uploaded books remain available next time.</p>
+          <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md,.html,.htm,application/pdf,text/plain" style="display:none;">
+        </div>
+        <div id="up-prog-wrap" style="display:none;margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;">
+            <span id="up-status">Reading...</span><span id="up-pct">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="up-fill"></div></div>
+        </div>
+      </div>
+      <div id="panel-up-paste" style="display:none;">
+        <input type="text" id="paste-title" class="nav-search" placeholder="Document Title">
+        <textarea id="paste-body" rows="7" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:.88rem;" placeholder="Paste paragraphs here..."></textarea>
+        <button type="button" class="icon-btn primary" id="btn-load-paste" style="margin-top:10px;">Load into Reader</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search & Notes Modal -->
+<div class="modal-bg" id="modal-search" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🔎 Search All 7 Editions &amp; My Notes</h3>
+      <button type="button" class="icon-btn" data-close="modal-search" style="height:30px;padding:0 8px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="map-mode-tabs" style="margin-bottom:10px;">
+        <button type="button" class="map-mode-btn active" id="sr-tab-s">Search Text</button>
+        <button type="button" class="map-mode-btn" id="sr-tab-m">🖍 Highlights &amp; Notes <span id="mk-cnt"></span></button>
+      </div>
+      <div id="sr-panel-s">
+        <input type="search" id="sr-input" class="nav-search" placeholder="Search every chapter &amp; uploaded book...">
+        <div id="sr-results" style="max-height:50vh;overflow:auto;"></div>
+      </div>
+      <div id="sr-panel-m" style="display:none;">
+        <div id="mk-results" style="max-height:50vh;overflow:auto;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-bg" id="modal-export" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🖨️ Export PDF, Markdown or SVG Map</h3>
+      <button type="button" class="icon-btn" data-close="modal-export" style="height:30px;padding:0 8px;">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+      <button type="button" class="icon-btn primary" id="btn-print-cur" style="justify-content:flex-start;height:40px;">📄 Print / Save Current Chapter as PDF</button>
+      <button type="button" class="icon-btn green" id="btn-print-all" style="justify-content:flex-start;height:40px;">📚 Print / Save Entire 7-Edition Book as PDF</button>
+      <button type="button" class="icon-btn" id="btn-dl-md" style="justify-content:flex-start;height:40px;">⬇️ Download Entire Book as Markdown (.md)</button>
+      <button type="button" class="icon-btn" id="btn-dl-svg-modal" style="justify-content:flex-start;height:40px;">🌌 Download High-Res AM Universe Map (.svg)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom In-Page Note Dialog (replaces alert/prompt) -->
+<div class="modal-bg" id="modal-note" role="dialog" aria-modal="true">
+  <div class="modal-box" style="width:min(460px,100%);">
+    <div class="modal-head">
+      <h3>📝 Personal Paragraph Note</h3>
+      <button type="button" class="icon-btn" data-close="modal-note" style="height:28px;padding:0 8px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="note-textarea" rows="5" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:.9rem;" placeholder="Write your note here (leave blank to remove note)..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="icon-btn" data-close="modal-note">Cancel</button>
+        <button type="button" class="icon-btn primary" id="btn-save-note">Save Note</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-all-container" class="print-all-container" style="display:none;"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Google Translate Widget -->
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  if (window.google && window.google.translate) {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'hi,te,ta,ml,mr,bn,kn,gu,pa,ur,sa,ne,es,fr,de,pt,it,ru,ar,zh-CN,ja,ko,id,tr,sw',
+      autoDisplay: false
+    }, 'google_translate_element');
+  }
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+
+<script>
+(function() {
+  'use strict';
+
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  // ==================== 8 CONSTELLATION CATEGORIES ====================
+  const CONSTELLATIONS = [
+    { id: 'mother',   name: 'Mother & Origin',     color: '#d9731a', angle: -90 },
+    { id: 'clean',    name: 'Āma & 5S Clean',      color: '#dc2626', angle: -45 },
+    { id: 'chakra',   name: 'Chakra Sounds',       color: '#7c3aed', angle: 0   },
+    { id: 'wealth',   name: 'Wealth & Enterprise', color: '#2f7d5b', angle: 45  },
+    { id: 'water',    name: 'Water & Cities',      color: '#0284c7', angle: 90  },
+    { id: 'lang',     name: 'Language & Inquiry',  color: '#b45309', angle: 135 },
+    { id: 'time',     name: 'Time & Vertical',     color: '#0d9488', angle: 180 },
+    { id: 'action',   name: 'Army & Samyog',       color: '#be185d', angle: 225 }
+  ];
+
+  // ==================== 48+ AM UNIVERSE NODES ====================
+  // stratum: 'upline' | 'core' | 'downline'
+  const AM_NODES = [
+    { id: 'am-core', label: 'AM / ĀM', cat: 'core', stratum: 'core', wiki: 'Om', chap: 'ed2-am',
+      idea: 'One Syllable · Infinite Civilization — Neither "I" nor "We", Pure Presence & Cosmic "Yes!".',
+      upline: 'Consciousness, stillness, truth (Oṃ Tat Sat), and maternal zero-waste wisdom.',
+      downline: 'Every home, flat, refill hub, pond, school, and clean street on Planet Earth.',
+      links: ['amma-son', 'ama-toxin', 'aum-assets', 'am-i', 'amway', 'army', 'samyog', 'om-aum'] },
+
+    // 1. Mother, Origin & Nourishment (#d9731a)
+    { id: 'amma', label: 'Amma (Mother)', cat: 'mother', stratum: 'upline', wiki: 'Mother', chap: 'ed5-ammason',
+      idea: 'Unconditional zero-waste nurture—giving exactly what is needed and wasting nothing.',
+      upline: 'Biological & emotional grounding from conception onward.',
+      downline: 'Community-supported parenting, holistic child nourishment, and safe homes.',
+      links: ['am-core', 'amma-son', 'amma-zen', 'aame'] },
+    { id: 'amma-son', label: 'Amma-Son Principle', cat: 'mother', stratum: 'upline', wiki: 'Mother', chap: 'ed5-ammason',
+      idea: 'Keystone Book (ASIN: B0GSJRNW2D): Make nothing before it is needed; build everything that lasts. Bhojan, Vidya, Vaidya + 0.5% restoration levy.',
+      upline: 'Demand-first ethical commerce & honest audit of 30 years of global data.',
+      downline: 'Artisans in Andhra Pradesh, Kano & Accra; tree-planting logistics drivers.',
+      links: ['am-core', 'amma', 'amazon', 'amrit-sarovar', 'pull-scm'] },
+    { id: 'amma-zen', label: 'Amma-Zen (E=ma²)', cat: 'mother', stratum: 'upline', wiki: 'Zen', chap: 'ed5-ammason',
+      idea: 'Matter (m) as nurturing Mother manifesting creative energy through awareness² (a²).',
+      upline: 'Stillness, non-interference, and the "Boson Hug" of belonging.',
+      downline: 'Calm families, unhurried children, and zero-coercion networks.',
+      links: ['amma', 'om-aum', 'empty-mind'] },
+    { id: 'aame', label: 'Aame (Telugu: She)', cat: 'mother', stratum: 'core', wiki: 'Telugu language', chap: 'ed2-am',
+      idea: 'Daily linguistic dignity for the feminine—mother, teacher, farmer, leader.',
+      upline: 'Inclusive social equality across every household and civic council.',
+      downline: 'Women-led cooperatives (Project Shakti, self-help groups, civic safety).',
+      links: ['amma', 'aem-telugu', 'army'] },
+    { id: 'an-cn', label: 'Ān (Mandarin: 安)', cat: 'mother', stratum: 'core', wiki: 'Chinese characters', chap: 'ed2-am',
+      idea: 'Written as a roof over a woman—symbolizing peace, calm, and a protected home.',
+      upline: 'Cross-cultural linguistic harmony bridging India, China, and the world.',
+      downline: 'Safe, accessible housing societies and family peace.',
+      links: ['amma', 'am-i', 'vertical-flats'] },
+
+    // 2. Toxin, Digestion & 5S Cleanliness (#dc2626)
+    { id: 'ama-toxin', label: 'Āma (Toxin / Waste)', cat: 'clean', stratum: 'downline', wiki: 'Ama (Ayurveda)', chap: 'ed6-azam',
+      idea: 'Ayurvedic root for undigested waste—physical toxins, messy meetings, plastic landfills, and digital noise.',
+      upline: 'Conscious input filtering before consumption or production.',
+      downline: 'Eliminating single-use plastic, clutter, and invisible waste of time & talent.',
+      links: ['am-core', 'ajam', 'five-s', 'swachh-earth'] },
+    { id: 'ajam', label: 'Ajam (Digestion)', cat: 'clean', stratum: 'downline', wiki: 'Digestion', chap: 'ed6-azam',
+      idea: 'Clean assimilation—taking in food, ideas, or resources and leaving zero toxic mess behind.',
+      upline: 'Balanced nutrition, media literacy, and circular industrial design.',
+      downline: 'Anaerobic biogas, composting, greywater reed-beds, and clear team decisions.',
+      links: ['ama-toxin', 'az-am', 'agro-pharma'] },
+    { id: 'az-am', label: 'AZ-Am (A–Z Priority)', cat: 'clean', stratum: 'upline', wiki: 'Prioritization', chap: 'ed6-azam',
+      idea: 'Resetting humanity\'s A-to-Z priority order: Cleanliness, Child Conception, Health, Disabilities & Old Age first.',
+      upline: 'Conscious Earth Planning directing tech and capital to neglected essentials.',
+      downline: 'Weakest-link audits and dignity-first neighbourhood care.',
+      links: ['ama-toxin', 'ajam', 'five-s', 'earth-planning'] },
+    { id: 'five-s', label: '5S Cleanliness Startups', cat: 'clean', stratum: 'downline', wiki: '5S (methodology)', chap: 'ed6-azam',
+      idea: 'Restoring dignity, robotics, and co-ownership to the most neglected job on earth—plus 5S for invisible time & talent waste.',
+      upline: 'Sort, Set in Order, Shine, Standardize, Sustain across homes and meetings.',
+      downline: 'Upline-to-Downstream waste-processing startup chains & Environmental Health Technicians.',
+      links: ['ama-toxin', 'swachh-earth', 'army', 'kaizen'] },
+    { id: 'swachh-earth', label: 'Swachh Earth', cat: 'clean', stratum: 'downline', wiki: 'Swachh Bharat Mission', chap: 'ed6-azam',
+      idea: 'Moving beyond awareness ads into zero-waste local refill, repair, and planetary sanitation.',
+      upline: 'Global civic education sparked by Swachh Bharat scaled to all nations.',
+      downline: 'Spotless streets, zero stagnant water, and returnable container loops.',
+      links: ['five-s', 'amrit-sarovar', 'amway'] },
+
+    // 3. Chakra Bīja Sounds & Acoustic Science (#7c3aed)
+    { id: 'lam', label: 'LAM (लं · Root)', cat: 'chakra', stratum: 'core', wiki: 'Muladhara', chap: 'ed2-am',
+      idea: 'Earth element — Grounding, stability, and freedom from survival fear.',
+      upline: 'Inner steadiness that prevents greed and hoarding.',
+      downline: 'Clean water, honest livelihood, affordable essentials, and safe shelter.',
+      links: ['am-core', 'vam', 'aam-common'] },
+    { id: 'vam', label: 'VAM (वं · Sacral)', cat: 'chakra', stratum: 'core', wiki: 'Svadhishthana', chap: 'ed2-am',
+      idea: 'Water element — Flow, creativity, nourishment, and addiction-free joy.',
+      upline: 'Emotional fluidity and creative adaptability.',
+      downline: 'Amrit Sarovar pond care, refill loops, arts, and joyful family life.',
+      links: ['lam', 'ram', 'amrit-sarovar'] },
+    { id: 'ram', label: 'RAM (रं · Solar)', cat: 'chakra', stratum: 'core', wiki: 'Manipura', chap: 'ed2-am',
+      idea: 'Fire element — Willpower, discipline, courage, and honest enterprise.',
+      upline: 'Ethical initiative and keeping promises.',
+      downline: 'Sab-Way skill guilds, local refill hubs, and reliable execution.',
+      links: ['vam', 'yam', 'kaizen'] },
+    { id: 'yam', label: 'YAM (यं · Heart)', cat: 'chakra', stratum: 'core', wiki: 'Anahata', chap: 'ed2-am',
+      idea: 'Air element — Compassion, forgiveness, deep listening, and unconditional care.',
+      upline: 'Four Give philosophy (Give, Give, Give, and Forgive).',
+      downline: 'Elder care circles, disability inclusion, and carrying the weakest links.',
+      links: ['ram', 'ham', 'samyog'] },
+    { id: 'ham', label: 'HAM (हं · Throat)', cat: 'chakra', stratum: 'core', wiki: 'Vishuddha', chap: 'ed2-am',
+      idea: 'Ether element — Truthful speech, accountable voice, and deep listening.',
+      upline: 'Steel-manning before voting and responsible freedom of expression.',
+      downline: 'Honest product labels, transparent open ledgers, and children\'s voice.',
+      links: ['yam', 'tam', 'aem-telugu'] },
+    { id: 'tam', label: 'TAM (तं · Rhythm)', cat: 'chakra', stratum: 'core', wiki: 'Rhythm', chap: 'ed2-am',
+      idea: 'Steady phonetic cadence, mental focus, and rhythmic discipline.',
+      upline: 'Uncluttered attention resisting algorithmic distraction.',
+      downline: 'Weekly 60-minute neighbourhood circles and consistent daily habits.',
+      links: ['ham', 'om-aum', 'five-am'] },
+    { id: 'om-aum', label: 'OṂ / AUM (ॐ)', cat: 'chakra', stratum: 'upline', wiki: 'Mandukya Upanishad', chap: 'ed2-am',
+      idea: 'Third Eye & Crown — Māṇḍūkya A-U-M + Silence; vagus-nerve nasal calm & Oṃ Tat Sat.',
+      upline: 'Pure witness consciousness (Turīya) and the 2-minute Fear-Audit Pause.',
+      downline: 'Calm, non-reactive community governance and liberation from suffering.',
+      links: ['am-core', 'tam', 'satyam', 'empty-mind'] },
+
+    // 4. Planetary Wealth & Enterprise (#2f7d5b)
+    { id: 'aum-assets', label: 'AUM (Real Assets)', cat: 'wealth', stratum: 'upline', wiki: 'Assets under management', chap: 'ed2-time-space',
+      idea: 'From BlackRock paper wealth to Earth\'s Real Assets: topsoil, aquifers, forests, health, trust & open knowledge (Six-Capital Balance Sheet).',
+      upline: 'Regulated purpose trusts (Tata, Patagonia), green bonds & audited cooperatives.',
+      downline: '4-Question Money-Flow Audit routing circular rupees to local needs.',
+      links: ['am-core', 'amul', 'earth-am-city', 'earth-planning'] },
+    { id: 'aam-common', label: 'Aam (आम · Common)', cat: 'wealth', stratum: 'downline', wiki: 'Vada pav', chap: 'ed1-vol1',
+      idea: 'Ordinary, belonging to everyone—Vada Pav fresh efficiency + Subway repeatable local ownership.',
+      upline: 'Designing for an ordinary family\'s budget first, then building highest quality inside it.',
+      downline: 'Affordable steam cleaners, zero-plastic refills, and 10-year durable tools.',
+      links: ['am-core', 'amway', 'amul', 'pull-scm'] },
+    { id: 'amway', label: 'Amway (Pipeline)', cat: 'wealth', stratum: 'core', wiki: 'Amway', chap: 'ed3-engineering',
+      idea: 'People-development mentorship + L.O.C. 85% active biodegradable concentrates + Nutrilite organic farms.',
+      upline: 'Shipping active chemistry instead of water; ethical upline education.',
+      downline: '80% less plastic resin, 12-week reading cohorts, and local refill livelihoods.',
+      links: ['am-core', 'amazon', 'aam-common', 'seven-sale'] },
+    { id: 'amazon', label: 'Amazon (Co. & River)', cat: 'wealth', stratum: 'core', wiki: 'Amazon (company)', chap: 'ed3-engineering',
+      idea: 'Customer obsession, S-Team "Yes" (Ām), KDP Print-on-Demand, AWS green SLMs, and the Amazon River.',
+      upline: 'Working backwards from customer & river; 6-Pillar Respectful Global Entry.',
+      downline: 'Zero-inventory books, voice-first rural onboarding, and standard-setter chain reaction.',
+      links: ['am-core', 'amway', 'amma-son', 'seven-sale'] },
+    { id: 'amul', label: 'Amul (Co-Ownership)', cat: 'wealth', stratum: 'downline', wiki: 'Amul', chap: 'ed1-vol1',
+      idea: 'Farmer-owned cooperative proving suppliers who own the network keep quality high and value local.',
+      upline: 'Democratic one-member-one-vote stewardship (like Mondragon).',
+      downline: 'Fair farmer pay, village processing, and everyday affordable nutrition.',
+      links: ['aam-common', 'aum-assets', 'agro-pharma'] },
+    { id: 'seven-sale', label: '7-Sale & Zero-Loss', cat: 'wealth', stratum: 'downline', wiki: 'Referral marketing', chap: 'ed4-coway',
+      idea: '7 referred book sales = 100–140% breakeven; passive readers get 50/100-day (120%) essential product vouchers.',
+      upline: 'Human-curated book discovery filtering out algorithmic digital noise.',
+      downline: 'Stamped 10-row physical book relays & conscious 72-hour shopping habits.',
+      links: ['amazon', 'amway', 'co-way'] },
+
+    // 5. Water, Soil & Regenerative Cities (#0284c7)
+    { id: 'amrit-sarovar', label: 'Amrit Sarovar', cat: 'water', stratum: 'downline', wiki: 'Mission Amrit Sarovar', chap: 'ed1-vol2',
+      idea: '60,000+ community ponds built or revived—turning informed customers into active watershed user groups.',
+      upline: 'Working backwards from the river: Know, Choose, Use Less, Give Back.',
+      downline: 'Pond adoption circles, desilting, rainwater channels, and local livelihoods.',
+      links: ['am-core', 'earth-am-city', 'ame-rain', 'amma-son'] },
+    { id: 'earth-am-city', label: 'Earth-Am City', cat: 'water', stratum: 'downline', wiki: 'Ecocity', chap: 'ed3-engineering',
+      idea: '4-ring bioregional settlement: central lake, 15-min co-living, clean guilds, and agrivoltaic organic belt.',
+      upline: 'Mandatory 8-point Aam-Way Building Provision Code for new developments.',
+      downline: 'Zero-rent direct commerce, bio-electric soil nourishment, and mall-to-studio conversion.',
+      links: ['amrit-sarovar', 'agro-pharma', 'aum-assets', 'vertical-flats'] },
+    { id: 'agro-pharma', label: 'Vertical Agro-Pharma', cat: 'water', stratum: 'downline', wiki: 'Vertical farming', chap: 'ed7-samyog',
+      idea: 'Living food as primary Pharma: ground-floor living soil + middle-floor hydroponics + top-floor agrivoltaic solar.',
+      upline: 'Nutrilite closed-loop soil fertility, biochar, and biological pest balance.',
+      downline: 'Fresh pesticide-free greens ten steps from every apartment kitchen.',
+      links: ['earth-am-city', 'vertical-flats', 'ajam'] },
+    { id: 'ame-rain', label: 'Ame (Japanese: 雨)', cat: 'water', stratum: 'core', wiki: 'Rain', chap: 'ed2-am',
+      idea: 'Life-giving rain & Ama sea-women—honouring the water cycle and six seasonal Ṛtu rhythms.',
+      upline: 'Synchronizing crops, storage, and festivals with natural rainfall.',
+      downline: 'Rooftop rainwater percolation wells and greywater reuse.',
+      links: ['amrit-sarovar', 'hora', 'vam'] },
+    { id: 'anandwan', label: 'Anandwan & Piplantri', cat: 'water', stratum: 'downline', wiki: 'Anandwan', chap: 'ed1-vol2',
+      idea: 'Baba Amte\'s "Work builds, charity destroys" (shram dan) + Piplantri planting 111 trees at every girl\'s birth.',
+      upline: 'Living proof that contribution-based communities restore barren land and human dignity.',
+      downline: 'Life-ritual tree planting and accessible contribution roles for all abilities.',
+      links: ['amrit-sarovar', 'yam', 'co-way'] },
+
+    // 6. Language, Inquiry & Affirmation (#b45309)
+    { id: 'am-yes', label: 'Ām (Yes! · Sa/Ta/Ml)', cat: 'lang', stratum: 'upline', wiki: 'Sanskrit', chap: 'ed2-am',
+      idea: 'Sanskrit आम्, Tamil ஆம், Malayalam ആം — literally "Yes!" (root of Hindi hā̃); free democratic consent.',
+      upline: 'Aligned commitment ("Disagree and Commit") without coercion.',
+      downline: 'Open charters, consent-over-forced-consensus governance.',
+      links: ['am-core', 'satyam', 'amazon'] },
+    { id: 'am-i', label: 'Am I? / How Am I?', cat: 'lang', stratum: 'core', wiki: 'Self-inquiry', chap: 'ed2-am',
+      idea: 'Neither "I" nor "We" nor "Us"—pure presence before ego. Flipping assertion into self-accountability.',
+      upline: 'Morning 30-second mirror check: "Am I acting from fear or clarity?"',
+      downline: 'Respecting team boundaries and listening without defensiveness.',
+      links: ['am-core', 'aem-telugu', 'ami-ame', 'empty-mind'] },
+    { id: 'aem-telugu', label: 'Aem / Adi Aem Undi?', cat: 'lang', stratum: 'core', wiki: 'Telugu language', chap: 'ed2-am',
+      idea: 'Telugu everyday discernment: "What is truly inside it?" + Aem ledhu (humble giving without keeping score).',
+      upline: 'Questioning product ingredients, news claims, and financial schemes honestly.',
+      downline: 'Conscious shopping filter and scam-proof neighbourhood literacy.',
+      links: ['am-i', 'aame', 'ham'] },
+    { id: 'ami-ame', label: 'Āmi → Āme (Bn → Od)', cat: 'lang', stratum: 'core', wiki: 'Bengali language', chap: 'ed2-am',
+      idea: 'The exact same sound means "I" in Bengali (Āmi) and "We" in Odia (Āme)—bridging self and community.',
+      upline: 'Every personal skill learned in isolation matures only when shared.',
+      downline: 'Sab-Way "each one teach one" peer-tutoring lines.',
+      links: ['am-i', 'samyog', 'co-way'] },
+    { id: 'satyam', label: 'Satyam·Śivam·Sundaram', cat: 'lang', stratum: 'upline', wiki: 'Satyam Shivam Sundaram', chap: 'ed2-am',
+      idea: 'Sanskrit neuter -am ideals (truth, auspiciousness, beauty) belonging to no single gender, caste, or nation.',
+      upline: 'Oṃ Tat Sat & Pandit Dwivedi\'s shloka inspiring right action, knowledge, and devotion.',
+      downline: 'Universal ethics charter open to every faith and none.',
+      links: ['am-yes', 'om-aum', 'amen-amo'] },
+    { id: 'amen-amo', label: 'Amen·Amīn·Amo·Amani', cat: 'lang', stratum: 'core', wiki: 'Amen', chap: 'ed2-am',
+      idea: 'Global web of Am: Hebrew/Arabic Trustworthy (Al-Amīn), Latin Love/Friend (Amo/Amicus), Swahili Peace (Amani).',
+      upline: 'Honest trade, interfaith solidarity, and cross-cultural friendship.',
+      downline: 'Portable belonging for nomads, migrants, and cross-cultural children.',
+      links: ['satyam', 'am-yes', 'co-way'] },
+
+    // 7. Time, Space & Vertical Living (#0d9488)
+    { id: 'five-am', label: '5 AM Club (Muhūrta)', cat: 'time', stratum: 'upline', wiki: 'Brahma Muhurta', chap: 'ed2-time-space',
+      idea: 'Pre-dawn inner stillness, breath, and deep learning before notifications hijack the brain.',
+      upline: 'Inner clarity preceding outer order.',
+      downline: 'Screen-free mornings and calm, focused families.',
+      links: ['am-core', 'seven-am', 'hora', 'tam'] },
+    { id: 'seven-am', label: '7 AM Community Anchor', cat: 'time', stratum: 'downline', wiki: 'Community', chap: 'ed2-time-space',
+      idea: 'Daily civic heartbeat: walking circles, solar checks, pooled Saturday refill pickups, and elder check-ins.',
+      upline: 'Synchronizing neighbourhood rhythm so nobody feels isolated.',
+      downline: 'One consolidated delivery van replacing 80 daily plastic-bag trips.',
+      links: ['five-am', 'vertical-flats', 'pull-scm'] },
+    { id: 'hora', label: 'Horā (24 Earth Hours)', cat: 'time', stratum: 'upline', wiki: 'Hora (astrology)', chap: 'ed2-time-space',
+      idea: 'Root of English "hour" — balancing 7 daily archetypes (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) & circadian waves.',
+      upline: 'Respecting natural cycles of focus, care, repair, art, and deep rest.',
+      downline: 'Ending 24/7 burnout and aligning food/festivals with 6 seasons.',
+      links: ['five-am', 'ame-rain', 'kaizen'] },
+    { id: 'vertical-flats', label: 'Vertical Flats & Tools', cat: 'time', stratum: 'downline', wiki: 'Tool library', chap: 'ed2-time-space',
+      idea: 'Multi-storey apartments as vertical uplines/downlines: Floor Stewards, rooftop solar, and shared Library of Tools.',
+      upline: 'Elders mentor children (wisdom upline); youth help elders with digital safety (energy downline).',
+      downline: '4 commercial steam cleaners/drills shared by 100 flats instead of 100 idle duplicates.',
+      links: ['seven-am', 'pull-scm', 'agro-pharma', 'earth-am-city'] },
+    { id: 'pull-scm', label: 'Pull SCM (Pre-Order)', cat: 'time', stratum: 'downline', wiki: 'Pull technology', chap: 'ed2-time-space',
+      idea: 'Order, Wait, Receive: pooled weekly orders cut plastic 85%, save 25% monthly, and free idle shopkeepers.',
+      upline: 'Eliminating the 40% retail-rent tax and godown overproduction.',
+      downline: '3-tier Essential vs. Non-Essential triage & ground-floor refill lockers.',
+      links: ['vertical-flats', 'seven-am', 'aam-common', 'amma-son'] },
+    { id: 'kaizen', label: 'Kaizen Flow & Planning', cat: 'time', stratum: 'core', wiki: 'Kaizen', chap: 'ed6-azam',
+      idea: 'Continuous synchronized improvement ending global duplication of effort across 10,000 towns.',
+      upline: 'Earth Planning: spotting defects and flowing resources without domination.',
+      downline: 'Reclaiming billions of human hours for mentoring, art, and stewardship.',
+      links: ['earth-planning', 'five-s', 'ram', 'hora'] },
+
+    // 8. Action, Community Army & Samyog (#be185d)
+    { id: 'army', label: 'Army & Community Police', cat: 'action', stratum: 'downline', wiki: 'Community policing', chap: 'ed6-azam',
+      idea: 'Am → Army: inclusive civic-service startups (inspired by women in national service) uniting cleanliness, safety & disaster logistics.',
+      upline: 'Upgrading policing from fear to community trust, CPR/first-aid, and cyber-wardens.',
+      downline: 'Every citizen becomes their own self-corrector, impartial judge, and Earth developer.',
+      links: ['am-core', 'five-s', 'aame', 'samyog'] },
+    { id: 'samyog', label: 'Samyog & Sahyog', cat: 'action', stratum: 'upline', wiki: 'Cooperation', chap: 'ed7-samyog',
+      idea: 'Redefining Upline as community contribution: harmonious union (Samyog) + ego-free cooperation (Sahyog) + Stability Pyramid.',
+      upline: 'Rotating talent, roles, and holistic systems integration (learning from China\'s scale without losing freedom).',
+      downline: 'Stable grassroots villages and flats enabling high-rise civilizational growth.',
+      links: ['am-core', 'empty-mind', 'co-way', 'army', 'yam'] },
+    { id: 'empty-mind', label: 'Empty-Mind & Akanksha', cat: 'action', stratum: 'upline', wiki: 'Mindfulness', chap: 'ed7-samyog',
+      idea: 'Clean mind with fewer thoughts understands others best; Akanksha = flight above the sky (Akasha), beyond narrow desire.',
+      upline: 'Deep receptive listening without ego or fixed prejudice.',
+      downline: 'Neighbourhood Wayfinding Hubs rescuing the lost in diversity and solving "What next?".',
+      links: ['samyog', 'om-aum', 'am-i', 'amma-zen'] },
+    { id: 'earth-planning', label: 'Earth Planning', cat: 'action', stratum: 'upline', wiki: 'Systems thinking', chap: 'ed6-azam',
+      idea: 'Replacing domination planning with defect-finding resource flow, proactive safeguards & circuit breakers.',
+      upline: 'Small-batch sandboxes, red-teams, analog fallbacks, and 6 decision protocols.',
+      downline: 'Synchronized Upline-Downline-Cross-Line teams bridging 2.17B offline citizens.',
+      links: ['kaizen', 'az-am', 'aum-assets', 'samyog'] },
+    { id: 'co-way', label: 'Co-Way (9 Pillars)', cat: 'action', stratum: 'downline', wiki: 'Cooperative', chap: 'ed4-coway',
+      idea: 'Co-Thinking, Co-Learning, Co-Working, Co-Living, Co-Playing, Co-Owning, Co-Healing, Co-Governing, Co-Evolving.',
+      upline: 'Evolution by addition (not demolition) and replication (not monopolies).',
+      downline: 'Co-working "One-Chapter & Tea" tables, co-living pantries, and cross-skill boards.',
+      links: ['samyog', 'seven-sale', 'ami-ame', 'anandwan'] },
+    { id: 'hidden-am', label: 'Team·Stream·Dream·Came', cat: 'action', stratum: 'core', wiki: 'Etymology', chap: 'ed6-azam',
+      idea: 'Everyday hidden "Am" words—Team, Stream, Game, Came, Frame, Dream, Name—quietly power human collaboration.',
+      upline: 'Seeing unity hidden in plain sight across daily language.',
+      downline: 'Clear team boundaries, joyful play, and shared civic dreams.',
+      links: ['am-core', 'samyog', 'am-i'] }
+  ];
+
+  // ==================== 10-STOP GUIDED AM TOUR ====================
+  const TOUR_STOPS = [
+    { id: 'am-core', title: '1. The Center: AM / ĀM', desc: 'Everything begins with one two-letter syllable—neither "I" nor "We", pure presence before division, and the cosmic "Yes!" (Ām / Oṃ) uniting all 7 Editions.' },
+    { id: 'amma-son', title: '2. Amma-Son Principle (B0GSJRNW2D)', desc: 'Make nothing before it is needed; build everything that lasts. Food, knowledge, and healing (bhojan, vidya, vaidya) + a 0.5% planetary restoration levy.' },
+    { id: 'ama-toxin', title: '3. Āma (Waste) → 5S Cleanliness', desc: 'Every crisis is a digestion failure (Ajam). Restoring dignity, tech, and startups to cleanliness—and clearing invisible waste of time, meetings, and talent.' },
+    { id: 'aum-assets', title: '4. Planetary AUM (Earth\'s Real Assets)', desc: 'Shifting Assets Under Management from paper speculation (BlackRock) to topsoil, aquifers, forests, health, trust, and open knowledge on a Six-Capital Balance Sheet.' },
+    { id: 'om-aum', title: '5. Chakra Bījas (LAM–VAM–RAM–YAM–HAM–OṂ)', desc: 'Every chakra seed sound ends in nasal -am, calming the vagus nerve and mapping inner alignment directly onto outer civic service.' },
+    { id: 'aem-telugu', title: '6. "Am I?" & Telugu "Adi Aem Undi?"', desc: 'Look inward with English "How am I?" and outward with Telugu "Adi aem undi?" (What is truly inside it?)—joined by Bengali Āmi ("I") → Odia Āme ("We").' },
+    { id: 'seven-am', title: '7. 5 AM Stillness, 7 AM Anchor & Vertical Flats', desc: 'Pre-dawn clarity meets 7 AM pooled refills, rotating Floor Stewards, shared Libraries of Tools, and Pull (Pre-Order & Wait) supply chains.' },
+    { id: 'amway', title: '8. Amway × Amazon Flywheel & 7-Sale Engine', desc: '85% active biodegradable concentrates + Nutrilite organic farms + Amazon KDP & AWS green SLMs + 7-Sale book breakeven & 50/100-day Zero-Loss rebates.' },
+    { id: 'army', title: '9. Am → Army & Community Police Startups', desc: 'Inclusive civic-service corps training citizens in cleanliness, de-escalation, disaster logistics, and cyber-safety—so everyone becomes a self-correcting steward.' },
+    { id: 'samyog', title: '10. Samyog, Sahyog & The Empty-Mind Upline', desc: 'Redefining the upline as community contribution, cultivating emptiness for deeper listening, rising into Akanksha above the sky, and integrating all million lines.' }
+  ];
+
+  // ==================== COMPLETE 60+ BOOK CATALOG ====================
+  const AMAZON_COUNTRIES = [
+    ['in', '🇮🇳 Amazon India (.in)'], ['com', '🇺🇸 Amazon USA / Global (.com)'], ['co.uk', '🇬🇧 Amazon UK (.co.uk)'],
+    ['ca', '🇨🇦 Amazon Canada (.ca)'], ['de', '🇩🇪 Amazon Germany (.de)'], ['fr', '🇫🇷 Amazon France (.fr)'],
+    ['es', '🇪🇸 Amazon Spain (.es)'], ['it', '🇮🇹 Amazon Italy (.it)'], ['co.jp', '🇯🇵 Amazon Japan (.co.jp)'],
+    ['com.au', '🇦🇺 Amazon Australia (.com.au)'], ['com.br', '🇧🇷 Amazon Brazil (.com.br)'], ['ae', '🇦🇪 Amazon UAE (.ae)'],
+    ['sg', '🇸🇬 Amazon Singapore (.sg)']
+  ];
+  const FREE_PORTALS = [
+    { name: 'Amma-son Principle (Free Online)', url: 'https://krishnabhearth-svg.github.io/ammason/' },
+    { name: 'Kids & Open Wiki Portal', url: 'https://kids.miraheze.org' },
+    { name: 'YouTube: @lovetalksjournalism', url: 'https://www.youtube.com/@lovetalksjournalism' }
+  ];
+  const BOOKS_CATALOG = [
+    { title: 'Amma-son Principle (Keystone Book)', author: 'krishna Bharat', asin: 'B0GSJRNW2D', cat: 'Amma-Son & Consciousness' },
+    { title: 'Auro Vial Zon Mother Principle: Amma son Vaidanye mātaraṁ kām-ucchaye', author: 'KRISHNA Bharat', asin: 'B0FR2GCX45', cat: 'Amma-Son & Consciousness' },
+    { title: 'पातृते पृथ्वी: Ahamsam', author: 'krishna Bharat', asin: 'B0GJ13L51H', cat: 'Amma-Son & Consciousness' },
+    { title: 'Chetna Waking', author: 'krishna Bharat', asin: 'B0GSR86CFJ', cat: 'Amma-Son & Consciousness' },
+    { title: 'Brahman Photosynthesis: Prajnanam Brahma', author: 'krishna Bharat', asin: 'B0GHLG7LSB', cat: 'Amma-Son & Consciousness' },
+    { title: 'Maun - Y2K effect: Maun_ Philosophy of a Thought Scientist', author: 'krishna Bharat', asin: 'B0GHJBJNX4', cat: 'Amma-Son & Consciousness' },
+    { title: 'The Brahma Code: Rewiring your reality', author: 'Krishna Bh.earth', asin: 'B0FXV32SGR', cat: 'Amma-Son & Consciousness' },
+    { title: 'Jig-ya-saw Vigyasa-na: The Fifth Declaration: "जिज्ञासैव ब्रह्म"', author: 'Krishna Jig-ya-saw', asin: 'B0FRXNWXL4', cat: 'Amma-Son & Consciousness' },
+    { title: 'Sam-Krut: Geet: The Art of Linguistics Mystsim', author: 'krishna Bharat', asin: 'B0GD6QTKRB', cat: 'Amma-Son & Consciousness' },
+    { title: 'Tell-Go: Meta Linguistic Spatial learning', author: 'krishna Bharat', asin: 'B0GFMM5RNM', cat: 'Amma-Son & Consciousness' },
+    { title: 'Lakshya: Chi - Chaitanya', author: 'Amazon-Krishna Amazon', asin: 'B0FX464KS9', cat: 'Amma-Son & Consciousness' },
+    { title: 'ESP: Vibe', author: 'Krishna Bharath', asin: 'B0HFRT7TL3', cat: 'Amma-Son & Consciousness' },
+    { title: 'A/gyan - K/Gyan: Unknown Con-science', author: 'Krishna Bharat AI', asin: 'B0FT35VMQX', cat: 'Amma-Son & Consciousness' },
+    { title: 'Patrakaar - Encyclopedia of Journalism: You - generalist Journal', author: 'krishna Bharat', asin: 'B0GGQ6MJZW', cat: 'Journalism & Econology' },
+    { title: 'e/arth Kraizen Journal:: The First International Earth Journalism Publication', author: 'krishna Bharat', asin: 'B0GL4CS44Q', cat: 'Journalism & Econology' },
+    { title: 'Utkaleshwaram Vyavastha: The Complete Constitution of Continuous Elevation', author: 'krishna Bharat', asin: 'B0GGX85FSB', cat: 'Journalism & Econology' },
+    { title: 'KRAGYA क्रज्ञा:: Collective human development', author: 'Krishna Bharath', asin: 'B0G38W2KJY', cat: 'Journalism & Econology' },
+    { title: 'Bhakti Yukti: Econology', author: 'krishna Bharat', asin: 'B0GMT5BCX8', cat: 'Journalism & Econology' },
+    { title: 'e/arth Vyavahar: Trade and commerce', author: 'krishna Bharat', asin: 'B0GK2HB6BW', cat: 'Journalism & Econology' },
+    { title: 'Ba-ej: Bazar Marketplaces', author: 'Krishna Bharat', asin: 'B0FVB6JVWK', cat: 'Journalism & Econology' },
+    { title: 'The Tax Book', author: 'krishna Bharat', asin: 'B0FRYPGMFD', cat: 'Journalism & Econology' },
+    { title: 'The SaBI Life Policy', author: 'krishna Bharat', asin: 'B0H7BJZQNW', cat: 'Journalism & Econology' },
+    { title: 'Hosa Dharma: E/arth', author: 'krishna Bharat', asin: 'B0GT8SZ95S', cat: 'Journalism & Econology' },
+    { title: 'Inside India: Bh.earth', author: 'krishna Bharat', asin: 'B0GR5KQJPF', cat: 'Journalism & Econology' },
+    { title: 'Na-Rangi Sun-Krantri_: A Vision for Type 1 Civilization', author: 'krishna Bharat', asin: 'B0GF9RH8ZC', cat: 'Journalism & Econology' },
+    { title: 'Transform Innovate Grow: Leaderless environment to grow faster', author: 'Krishna Kumar Heda', asin: 'B07JKP31Q6', cat: 'Journalism & Econology' },
+    { title: 'I Matrix: Reverse Grahakvaad (Upcoming)', author: 'Krishna Bharat', asin: 'B0FSLD9GSC', cat: 'Journalism & Econology' },
+    { title: 'Earth Oh City: Organic Minerals', author: 'Krishna Heda', asin: 'B0FV3C5SJ3', cat: 'Food, Farming & Healing' },
+    { title: 'Farm to Stomach - FAV: Food · Agroforestry · Villages', author: 'Krishna Heda', asin: 'B0FV5DPZY2', cat: 'Food, Farming & Healing' },
+    { title: 'T-test Krishi Vigyan: The evolution of Human dev science', author: 'krishna Bharat', asin: 'B0GF8RSD51', cat: 'Food, Farming & Healing' },
+    { title: 'अन्नफलेशक Annafaleshak: अन्नमय कोश से संपूर्णानंद तक की यात्रा', author: 'Krishna Heda', asin: 'B0G38C1BSQ', cat: 'Food, Farming & Healing' },
+    { title: 'Anand-won: 3 stage - Planet of Healers', author: 'Anandwan Krishna', asin: 'B0G24W2H6F', cat: 'Food, Farming & Healing' },
+    { title: 'V-a-id-a-ya', author: 'krishna Bharat', asin: 'B0HBVTRXV9', cat: 'Food, Farming & Healing' },
+    { title: 'K-loth Kapda: (Human skin)', author: 'krishna Bharat', asin: 'B0GQYB8S39', cat: 'Food, Farming & Healing' },
+    { title: 'Cooking Grant-hs: Hum-grey cells', author: 'krishna Bharat', asin: 'B0GFY1XB4S', cat: 'Food, Farming & Healing' },
+    { title: 'CookBook 4 AIs: Chicken - For every women - KISS', author: 'Krishna Heda Bharath', asin: 'B0FTV8ZTZ8', cat: 'Food, Farming & Healing' },
+    { title: 'I Matrix: Cookbook', author: 'Krishna Bharat', asin: 'B0FT2RRJGY', cat: 'Food, Farming & Healing' },
+    { title: 'THE kids CODEX (Φ): THE ARCHITECTURE OF etomic exploration', author: 'KRISHNA Bharat', asin: 'B0H718CC6Z', cat: 'Children & Evolution' },
+    { title: 'Rescue Bacche: Who is aadivasi?', author: 'Lok Biradari Prakalp Hemalkasa', asin: 'B0G2FYBG7S', cat: 'Children & Evolution' },
+    { title: 'Vich-ar-na: Be-iji-ng the ba.ej seed', author: 'Kids.miraheze.org e/arth', asin: 'B0FW5RL61K', cat: 'Children & Evolution' },
+    { title: 'Dev Sanskruti: Vishwvidyalay', author: 'krishna Bharat', asin: 'B0GM9SHSB4', cat: 'Children & Evolution' },
+    { title: 'Humanities and Social sciences: 5 Mins', author: 'Krishna Heda', asin: 'B0HFW8SM8B', cat: 'Children & Evolution' },
+    { title: 'HaR-I: Human evolution', author: 'krishna Bharat', asin: 'B0HBQ3RC9J', cat: 'Children & Evolution' },
+    { title: 'ANTHROPOLOGICAL FOOL EVOLUTION: E/ARTH AS EXISTENCE', author: 'krishna Bharat', asin: 'B0GF72C243', cat: 'Children & Evolution' },
+    { title: 'BHELa: Bhoola', author: 'krishna Bharat', asin: 'B0HCTQBTC5', cat: 'Children & Evolution' },
+    { title: 'Meta Peta', author: 'krishna Bharat', asin: 'B0GR5HRGWT', cat: 'Children & Evolution' },
+    { title: 'Ananth Chamtkar Pur: Miracles of infinite scale', author: 'krishna Bharat', asin: 'B0GPSBWCPY', cat: 'Children & Evolution' },
+    { title: 'The Virala: Viral..a', author: 'krishna Bharat', asin: 'B0GNZ3M4HD', cat: 'Children & Evolution' },
+    { title: 'min- MAX: Expand or develop your self', author: 'Krishna AI', asin: 'B0FTW1GBMW', cat: 'Children & Evolution' },
+    { title: 'T/econological nth/existence: avy/arth', author: 'Krishna Bh.earth', asin: 'B0FR4M73SK', cat: 'Children & Evolution' },
+    { title: 'Rai-Churu -Rui -Ka Pahad: Ruchiraa', author: 'Krishna Heda bh.earth', asin: 'B0FYZQLY4H', cat: 'Children & Evolution' },
+    { title: 'MOTOROLA DOLBY ATMOS EDGE 50: sasnskruti tarkamu prakriti kranti', author: 'krishna Bharat', asin: 'B0F8T18MQF', cat: 'Children & Evolution' },
+    { title: 'Gan ga -aaaauuu- gun gana -tri Geeta: Gooooooooooooooooogle', author: 'Krishna Bharaat', asin: 'B0FSSCJGDS', cat: 'Children & Evolution' },
+    { title: 'Earth Journalist Series — Catalog Title 1', author: 'Krishna Bharat / Heda', asin: 'B0HGGNXT2N', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 2', author: 'Krishna Bharat / Heda', asin: 'B0HGF8XB1S', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 3', author: 'Krishna Bharat / Heda', asin: 'B0HGFDWGCG', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 4', author: 'Krishna Bharat / Heda', asin: 'B0HG9VZLNF', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 5', author: 'Krishna Bharat / Heda', asin: 'B0HG9GT7ZW', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 6', author: 'Krishna Bharat / Heda', asin: 'B0HG9FB3FR', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 7', author: 'Krishna Bharat / Heda', asin: 'B0HG8W2YM7', cat: 'Additional ASINs' },
+    { title: 'Earth Journalist Series — Catalog Title 8', author: 'Krishna Bharat / Heda', asin: 'B0GX2ZF791', cat: 'Additional ASINs' }
+  ];
+
+  // ==================== COMPLETE 7-EDITION CHAPTERS ====================
+  const BUILTIN_CHAPTERS = [
+    {
+      id: 'ed1-vol1', edition: 'Edition I · Foundations (Vol I–VII)', kicker: 'Volume I · Quality, Products & Local Economies',
+      title: '1. The Real Aim, Direct Selling History & Vada Pav Affordability',
+      subtitle: 'Financial freedom is the door, not the room—combining Amway mentorship, Vada Pav efficiency, and Subway repeatability.',
+      blocks: [
+        { type: 'p', text: 'The purpose of a people-and-product network is not only to free a person from money worries. It is to use the freedom that follows—the time, the talent, and the wealth—to build people and a better planet for all. Members climb five stages: Work → Freedom → Free Time → Service → Planet.' },
+        { type: 'p', text: 'Network companies replace shelf rent and celebrity advertising with people, trust, and live demonstration. Two Indian examples show the bridge: Project Shakti empowers rural women as local sellers, and Amul is owned by farmer-members while delivering everyday quality. Paired with Mondragon worker-ownership, Ethics Charters, Open Ledgers, Elder Councils, and Time Banks, conscience multiplies through practice.' },
+        { type: 'quote', text: 'Aam principle: the most relevant, most needed products, made at the highest quality that can be made affordable, reaching every segment and every place.' },
+        { type: 'p', text: 'Selling through people evolved from 1880s Avon and 1930s Nutrilite to 1950s Tupperware, 1959 Amway, the 1979 US FTC ruling, and 1998 Amway India. Service clubs—Rotary, Lions, Jaycees, Toastmasters, WEF Global Shapers—prove networks build character; joining clubs with honest livelihoods unlocks every town. Vada Pav (zero-packaging freshness) + Subway (repeatable local ownership) power the circular refill loop.' }
+      ]
+    },
+    {
+      id: 'ed1-vol2', edition: 'Edition I · Foundations (Vol I–VII)', kicker: 'Volume II · People, Belonging & Living Models',
+      title: '2. Sab-Way Education, Four Give, Living Models & Natural R&D',
+      subtitle: 'Multi-level learning pipelines, Anandwan to Mission Amrit Sarovar, Herbalife lessons, and belonging as the real asset.',
+      blocks: [
+        { type: 'p', text: 'In Sab-Way Multi-Level Education, every learner is simultaneously a student of the level above and a mentor to three learners below (Apprentice → Peer Tutor → Guild Mentor → Curriculum Steward) across 8 neighbourhood skill pipelines: literacy, repair guilds, digital safety, languages, sports, artisan gharanas, cooperative finance, and ecology.' },
+        { type: 'p', text: 'For tier 3 and 4 towns, deploy an 8-part Basic-Needs Kit (water/air care, kitchen gardens, steam hygiene, learning room, elder care, sports ground, refill-repair hub, rooftop solar). Anchor culture in Four Give: Give without expecting return, Give on barren ground, Give without waiting for perfect intent, and Forgive—with strict safety guardrails.' },
+        { type: 'p', text: 'Living models prove contribution works: Anandwan ("Work builds, charity destroys"), Piplantri (111 trees at a girl\'s birth), Auroville, Holacracy, Buurtzorg, SAP Autism at Work, Google\'s 20% Time, Jio, Tata Trusts, Toyota kaizen, Patagonia, and Amazon customer obsession applied to Mission Amrit Sarovar (60,000+ ponds). Herbalife nutrition clubs show daily belonging while its 2016 FTC settlement underscores honest retail demand.' }
+      ]
+    },
+    {
+      id: 'ed1-vol34', edition: 'Edition I · Foundations (Vol I–VII)', kicker: 'Volumes III–VII · Consciousness, Inclusion, ITU Lag & Universal DNA',
+      title: '3. Consciousness, Weakest-Link Safeguards, ITU Gap & 9 Universal Ingredients',
+      subtitle: 'Overcoming evolutionary lag, carrying disabilities and chronic illness, bridging 2.17B offline citizens, and 6 decision protocols.',
+      blocks: [
+        { type: 'p', text: 'Humanity faces an evolutionary lag: tribal brains handed algorithmic dopamine firehoses. Practical liberation upgrades corporate, NGO, and civic governance, pairs Media Literacy with Accountable Voice and Non-Harm, and restores community-supported parenting across Physical, Mental, Emotional, and Ecological nourishment.' },
+        { type: 'p', text: 'As cross-cultural, multilingual children bring extraordinary creativity, rapid disruption must pass the mandatory Weakest-Link Check: Universal Accessible-First Design, open-source assistive tech, and preventive care-circles. The 6-Step Creative Model of Proactive Corrections uses Small-Batch Sandboxes, Pre-Mortem Audits, Red-Teams, Automatic Circuit Breakers, Analog Fallbacks, and Open Post-Mortems.' },
+        { type: 'p', text: '2026 ITU data shows ~6.3B online (~76%) yet ~2.17B completely offline. Across the Complete Atlas of Human Civilization, every lasting institution runs on Nine Universal Ingredients (Shared Purpose, Earned Trust, Clear Roles, Deep Listening, Open Ledger, Mentoring Pipeline, Restorative Justice, Institutional Memory, Self-Correction) and Six Multi-Perspective Decision Protocols (Steel-Manning, Affected-Voices Chair, Consent, Minority Reports, Fear-Audit Pause, Reversal Triggers).' }
+      ]
+    },
+    {
+      id: 'ed2-am', edition: 'Edition II · The Universe of "Am" (Vol VIII–X)', kicker: 'Parts I–III · Linguistics, Sanskrit Affirmation & Chakra Resonance',
+      title: '4. "Am I?", Telugu Aem, Sanskrit Oṃ Tat Sat & Chakra Bīja Science',
+      subtitle: 'One simple syllable connecting English presence, Telugu discernment, 14 world languages, and vagus-nerve stillness.',
+      blocks: [
+        { type: 'p', text: 'In English, "am" is neither "I" nor "we" nor "us"—it is pure presence before division. Flipping "I am" into "Am I?" and "How am I?" dissolves ego. In Telugu, everyday expressions carry the same practical compass: Aem / Aemiti (what?), Aame (she), Adi aem undi? (what is truly inside it?), Aem ledhu (humble service), and Aem chesthunnav? (daily belonging).' },
+        { type: 'p', text: 'Across 14 languages, /am/ bridges ego and shared reality: Sanskrit आम् (ām = yes) and neuter -अम् ideals (satyam, śivam, sundaram); Tamil/Malayalam ஆம்/ആം (yes); Kannada Amma (mother); Hindi Aam (common); Bengali Āmi ("I") → Odia Āme ("We"); Latin Amo/Amicus; Arabic/Hebrew Amīn/Amen; Mandarin Ān (安); Japanese Ame (雨 rain); and Swahili Amani (peace).' },
+        { type: 'quote', text: 'ॐ तत् सत् (Oṃ Tat Sat — Bhagavad Gītā 17.23) • धर्मकामार्थमोक्षप्रदं संस्कृतम्। ऐहिकामुष्मिकोत्कर्षदं संस्कृतम्॥ कर्मदं ज्ञानदं भक्तिदं संस्कृतम्। सत्यनिष्ठं शिवं सुन्दरं संस्कृतम्॥' },
+        { type: 'p', text: 'Every classical Chakra bīja mantra ends in the resonant nasal -am hum: LAM (Root), VAM (Sacral), RAM (Solar Plexus), YAM (Heart), HAM (Throat), TAM (Rhythm), OṂ/AUM (Third Eye), and Silence (Crown). Elongated nasal humming stimulates the Vagus Nerve, while the Māṇḍūkya Upaniṣad maps A–U–M + Silence onto Jāgrat, Svapna, Suṣupti, and Turīya.' }
+      ]
+    },
+    {
+      id: 'ed2-time-space', edition: 'Edition II · The Universe of "Am" (Vol VIII–X)', kicker: 'Parts IV–VI · Horā Time, Vertical Apartments & Planetary AUM',
+      title: '5. 5 AM / 7 AM, 24 Horā Hours, Vertical Living & Earth\'s Real AUM',
+      subtitle: 'Aligning daily work with circadian rhythm, turning apartments into Pull villages, and redefining Assets Under Management.',
+      blocks: [
+        { type: 'p', text: '5 AM (Brahma Muhūrta & The 5 AM Club) anchors pre-dawn stillness; 7 AM is the civic community anchor for morning walks, solar checks, and pooled refill pickups. Classical 24-hour Horā balances seven daily archetypes (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) paired with the six seasons (Ṛtucaryā).' },
+        { type: 'p', text: 'Multi-storey flats and housing societies are natural vertical uplines and downlines: rooftop solar, rotating Floor Stewards, elders mentoring children while youth assist elders digitally, and ground-floor Refill Lockers. In a 100-household Pull (Pre-Order & Wait) vs. Push comparison, pooled deliveries cut plastic by 85%+ and lower spending by 20–30%.' },
+        { type: 'p', text: 'In global finance, BlackRock oversees trillions in paper AUM (Assets Under Management). A conscious civilization measures Earth\'s Real AUM on a Six-Capital Planetary Balance Sheet: Natural, Human, Social & Trust, Knowledge & Commons, Infrastructure, and Audited Financial Capital—redirected safely via regulated cooperatives, green bonds, and purpose trusts.' }
+      ]
+    },
+    {
+      id: 'ed3-engineering', edition: 'Edition III · Amazon × Amway Engineering & Cloud', kicker: 'Books I–V · Concentrate Chemistry, Earth-Am City & AWS Cloud',
+      title: '6. Amazon × Amway Flywheel, Concentrate R&D, Earth-Am City & AWS',
+      subtitle: 'From S-Team "Disagree and Commit" (Ām) and 85% active surfactants to Tool Libraries, Zero-Rent Commerce, and Green AI.',
+      blocks: [
+        { type: 'p', text: 'Uniting Amazon\'s global KDP/Print-on-Demand stack with Amway\'s 12-week mentor reading circles turns a book into a zero-inventory curriculum. At the leadership level, Amazon\'s S-Team narrative-driven "Disagree and Commit" mirrors the ancient Sanskrit Ām ("Yes, grounded in truth").' },
+        { type: 'p', text: 'Conventional retail cleaners are 70–90% bottled water. Amway\'s concentrate R&D (L.O.C., SA8, Dish Drops) packs 60–85%+ active biodegradable surfactants and cold-water bio-enzymes with calibrated dosing pumps—slashing freight and plastic by up to 80%. Paired with a Neighbourhood Library of Tools (solving the 13-minute lifetime drill waste) and an 8-point Mandatory Building Provision Code, household costs plunge.' },
+        { type: 'p', text: 'Scaling Nutrilite\'s closed-loop organic agronomy creates the 4-ring Earth-Am City (Amrit Sarovar heart, 15-min co-living, clean guilds, agrivoltaic food belt with biogas and bio-electric soil nourishment). Eliminating the 40% retail-rent tax doubles ingredient quality while reclaiming billions of idle shopkeeper hours. On AWS Cloud & AI, quantized Small Language Models, solar-routed Pull compute, and closed-loop server-heat greenhouses trigger a 4-phase Standard-Setter Chain Reaction across millions of brands.' }
+      ]
+    },
+    {
+      id: 'ed4-coway', edition: 'Edition IV · Book Referral Engine & The Co-Way', kicker: 'Divisions I–V · 7-Sale Formula, Zero-Loss Rebates & 9 Co-Way Pillars',
+      title: '7. The Million-Copy Referral Engine, Zero-Loss Rebates & Co-Way',
+      subtitle: 'Interactive 7-Sale Breakeven Calculator, 50/100-Day Zero-Loss Vouchers, Physical Book Relays, and the 9 Pillars of Co-Way.',
+      blocks: [
+        { type: 'p', text: 'Books are the purest multi-level referral product: zero inventory, zero stock-loading, low entry price, and sharing wisdom builds trust instead of guilt. Under the 7-Sale Breakeven Formula (capped cleanly at 3 waves on verified retail book purchases), 7 downstream sales return 100% to 140% of a reader\'s cost—rewarding early "Book Scouts" and filtering out algorithmic noise.' },
+        { type: 'widget', widget: 'calc7sale' },
+        { type: 'p', text: 'The 50-Day & 100-Day Zero-Loss Reader Rebate Campaign ensures passive readers who earn zero referrals still unlock a 60% essential product voucher at Day 50 and another 60% at Day 100 (120% guaranteed value recovery on Amway concentrates or Amazon durables). Every paperback carries a 10-Row Stamped Physical Book Relay Ledger for co-working lounges and co-living pantries, expanding Aam Way and Sab-Way into the 9 Pillars of Co-Way.' }
+      ]
+    },
+    {
+      id: 'ed5-ammason', edition: 'Edition V · Amma-Son Principle & Global Entry', kicker: 'Keystone Book (ASIN: B0GSJRNW2D) · Global Amazon Entry',
+      title: '8. The Amma-Son Principle & 6-Pillar Respectful Global Entry',
+      subtitle: 'Make Nothing Before It Is Needed. Build Everything That Lasts—and entering underserved nations with dignity.',
+      blocks: [
+        { type: 'p', text: 'At the heart of the entire universe sits the keystone book Amma-son Principle (ASIN: B0GSJRNW2D, free to read at krishnabhearth-svg.github.io/ammason/). Three sacred foundations should never have become extractive commodities: food, knowledge, and healing (bhojan, vidya, vaidya). Thirty years of global data collection was built to sell, not to nourish.' },
+        { type: 'quote', text: 'Make nothing before a real person has asked for it. Not before. Not in excess. Only what is genuinely needed, made to specification, used fully, and returned to the earth without waste. — The Amma Square Zen Principle' },
+        { type: 'p', text: 'A 0.5% Planetary Restoration Levy funds rivers, forests, and stewards. Alongside an honest audit of Rufus AI, the book honors grounded voices: the natural-dye craftsperson in Andhra Pradesh, the street cobbler in Kano, the grandmother and carpenter in Accra, the farmer-turned-river steward in Vidarbha, and the logistics driver planting his 7,000th tree. Bhajan · Bhojan · Bachche · Bhejo · Beijing.' },
+        { type: 'p', text: 'To enter emerging countries where people lack digital literacy, Amazon can deploy 6 pillars: (1) Voice-First, Dialect-First AI Onboarding, (2) Neighbourhood Human Stewards, (3) Artisan-First Reverse Export, (4) Offline-First Pooled Delivery & Cash-on-Trust, (5) Free Scam-Safety Literacy Clinics, and (6) The 0.5% Local Watershed & Tree Covenant.' }
+      ]
+    },
+    {
+      id: 'ed6-azam', edition: 'Edition VI · AZ-Am, 5S Cleanliness & Community Army', kicker: 'AZ-Am · Ajam Digestion, Money Flow, Kaizen & Army-Police',
+      title: '9. AZ-Am, 5S Planetary Cleanliness, Money Flow & Community Army-Police',
+      subtitle: 'Restoring dignity to the most neglected job on earth, circular money chains, Earth Planning, and self-correcting citizens.',
+      blocks: [
+        { type: 'p', text: 'Take the span from A to Z—AZ-Am—and notice how "am" hides in came, team, stream, dream, and army. In Ayurveda, Āma is undigested toxin/waste, while Ajam is clean digestion. Every crisis on Earth is a digestion failure. The AZ-Am Priority Ladder puts Cleanliness, Child Conception & Community Parenting, Preventive Health, Disabilities & Old Age, and Conscious Communication first.' },
+        { type: 'p', text: 'Cleanliness is the most neglected, lowest-dignity job on Earth—and humans make a mess not just of streets, but of meetings, communication, and invisible time and talent. Expanding Japanese 5S (Sort, Set in Order, Shine, Standardize, Sustain) to invisible waste—and launching Upline-to-Downstream waste-processing startups beyond Swachh Bharat—turns cleaners into respected Environmental Health Technicians.' },
+        { type: 'p', text: 'Money behaves like blood: when hoarded, vital organs starve. New exchange startups use the 4-Question Money-Flow Audit (Who needs it? Why? How much? How fast does it circulate back?). Defect-finding Earth Planning and Planetary Kaizen Flow eliminate global duplication of effort across 10,000 towns.' },
+        { type: 'p', text: 'Am → Army: Inspired by inclusive civic-service models (such as women\'s inclusion in Israel\'s national service), Community Police-Army Startups train citizens in 5S cleanliness, de-escalation, CPR/disaster logistics, and cyber-protection—so every citizen becomes their own police, army, impartial judge, self-corrector, and developer of Planet Earth.' }
+      ]
+    },
+    {
+      id: 'ed7-samyog', edition: 'Edition VII · Samyog, Sahyog & Holistic Planning', kicker: 'Empty-Mind Upline · Akanksha, Vertical Agro-Pharma & Integration',
+      title: '10. Samyog, Sahyog, Empty-Mind Upline, Vertical Agro-Pharma & Holistic Systems',
+      subtitle: 'Community-contributed uplines, flight above Akasha, rescuing the lost in diversity, and holistic integration lessons.',
+      blocks: [
+        { type: 'p', text: 'A living system thrives on conscious rotations—knowing how people, skills, and resources move. Redefining the upline from a single boss to community contribution unites Samyog (harmonious union) and Sahyog (ego-free cooperation), building a broad-base stability pyramid for high-rise civilizational growth.' },
+        { type: 'p', text: 'The highest quality of an upline coordinator is an Empty-Mind with fewer thoughts and crystal clarity—the emptier we become of ego, the more spaciously we understand others. True Akanksha is not narrow personal craving; it is flight above the Akasha (the sky), using today\'s abundance with clear team boundaries.' },
+        { type: 'p', text: 'Clean agriculture is primary Pharma. Multi-level Vertical Agro-Pharma places deep-root trees and living soil on the ground floor, water-saving hydroponic/aeroponic greens on middle floors, and agrivoltaic solar canopies on the terrace. Meanwhile, neighbourhood Wayfinding Hubs rescue millions who drift outside clubs, teams, or faith groups—solving today\'s hardest puzzle: "What next to do?"' },
+        { type: 'p', text: 'Finally, China\'s four-decade infrastructure miracles prove that seeing the holistic picture across a million interconnected lines—integrating rail, power, training, housing, and logistics—transforms societies. By combining holistic systems integration with Samyog, Sahyog, and open-source human freedom, communities achieve miracles without losing liberty.' }
+      ]
+    }
+  ];
+
+  // ==================== STATE & STORAGE ====================
+  const $ = id => document.getElementById(id);
+  let state = {
+    view: 'am-universe-view',
+    mapMode: 'radial', // radial | pyramid | books
+    mapCat: 'all',
+    selectedNodeId: null,
+    chapters: [...BUILTIN_CHAPTERS],
+    activeChapId: BUILTIN_CHAPTERS[0].id,
+    theme: 'light',
+    amazonCountry: (function(){ try { return localStorage.getItem('aamway_country') || 'in'; } catch(e){ return 'in'; } })(),
+    marks: (function(){ try { return JSON.parse(localStorage.getItem('aamway_marks_v2') || '{}'); } catch(e){ return {}; } })(),
+    extraConcepts: {},
+    searchTerm: '',
+    speaking: false,
+    tourActive: false,
+    tourIndex: 0,
+    tourPaused: false,
+    tourTimer: null
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function saveMarks() {
+    try { localStorage.setItem('aamway_marks_v2', JSON.stringify(state.marks)); } catch(e) {}
+  }
+
+  // ==================== INDEXEDDB FOR UPLOADED BOOKS ====================
+  function openDB() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('aamway_am_universe_db', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('books', { keyPath: 'id' });
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function saveUploadedBook(book) {
+    try {
+      const db = await openDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('books', 'readwrite');
+        tx.objectStore('books').put(book);
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+    } catch(e) {}
+  }
+  async function loadUploadedBooks() {
+    try {
+      const db = await openDB();
+      return await new Promise((res, rej) => {
+        const q = db.transaction('books').objectStore('books').getAll();
+        q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error);
+      });
+    } catch(e) { return []; }
+  }
+
+  // ==================== VIEW SWITCHING ====================
+  function switchView(viewId) {
+    state.view = viewId;
+    document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === viewId));
+    document.querySelectorAll('.view-pill').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+    $('btn-export-svg').style.display = viewId === 'am-universe-view' ? '' : 'none';
+    if (viewId === 'am-universe-view') renderMap();
+    if (viewId === 'reader-view') renderChapter();
+    if (viewId === 'catalog-view') renderCatalogView();
+  }
+
+  // ==================== ZOOM & PAN ENGINE FOR SVG ====================
+  let mv = { k: 1, x: 0, y: 0 }, mfit = { k: 1, x: 0, y: 0 }, mdims = { W: 1100, H: 660 };
+  let nodeCoords = {}; // id -> {x, y}
+  let animFrame = null;
+
+  function applyMapTransform() {
+    const g = document.getElementById('am-zoom-g');
+    if (g) g.setAttribute('transform', `translate(${mv.x.toFixed(2)} ${mv.y.toFixed(2)}) scale(${mv.k.toFixed(4)})`);
+  }
+
+  function animateViewTo(targetK, targetX, targetY, duration = 520) {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    const startK = mv.k, startX = mv.x, startY = mv.y;
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      const ease = 1 - Math.pow(1 - p, 3);
+      mv.k = startK + (targetK - startK) * ease;
+      mv.x = startX + (targetX - startX) * ease;
+      mv.y = startY + (targetY - startY) * ease;
+      applyMapTransform();
+      if (p < 1) animFrame = requestAnimationFrame(step);
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
+  function focusNodeOnMap(nodeId, zoomLevel = 2.15) {
+    const pos = nodeCoords[nodeId];
+    if (!pos) return;
+    const tx = mdims.W / 2 - pos.x * zoomLevel;
+    const ty = mdims.H / 2 - pos.y * zoomLevel;
+    animateViewTo(zoomLevel, tx, ty, 580);
+  }
+
+  function mapPoint(svg, clientX, clientY) {
+    const r = svg.getBoundingClientRect();
+    const s = Math.min(r.width / mdims.W, r.height / mdims.H) || 1;
+    return {
+      x: (clientX - r.left - (r.width - mdims.W * s) / 2) / s,
+      y: (clientY - r.top - (r.height - mdims.H * s) / 2) / s
+    };
+  }
+
+  function zoomAt(px, py, factor) {
+    const nk = Math.max(0.35, Math.min(6, mv.k * factor));
+    const f = nk / mv.k;
+    mv.x = px - (px - mv.x) * f;
+    mv.y = py - (py - mv.y) * f;
+    mv.k = nk;
+    applyMapTransform();
+  }
+
+  function bindSvgPanZoom(svg) {
+    const pts = new Map();
+    let moved = false, lastDist = 0, sx = 0, sy = 0;
+
+    svg.addEventListener('wheel', e => {
+      e.preventDefault();
+      const p = mapPoint(svg, e.clientX, e.clientY);
+      zoomAt(p.x, p.y, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+    }, { passive: false });
+
+    svg.addEventListener('click', e => {
+      if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+    }, true);
+
+    svg.addEventListener('pointerdown', e => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      moved = false; sx = e.clientX; sy = e.clientY;
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        lastDist = Math.hypot(a.x - b.x, a.y - b.y);
+      }
+      const onMove = ev => {
+        if (!pts.has(ev.pointerId)) return;
+        const prev = pts.get(ev.pointerId);
+        pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (pts.size === 2) {
+          const [a, b] = [...pts.values()];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (lastDist) {
+            const mid = mapPoint(svg, (a.x + b.x) / 2, (a.y + b.y) / 2);
+            zoomAt(mid.x, mid.y, d / lastDist);
+          }
+          lastDist = d; moved = true; return;
+        }
+        if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 5) moved = true;
+        if (moved) {
+          const r = svg.getBoundingClientRect();
+          const s = Math.min(r.width / mdims.W, r.height / mdims.H) || 1;
+          mv.x += (ev.clientX - prev.x) / s;
+          mv.y += (ev.clientY - prev.y) / s;
+          applyMapTransform();
+        }
+      };
+      const onUp = ev => {
+        pts.delete(ev.pointerId); lastDist = 0;
+        if (!pts.size) {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+        }
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    });
+
+    svg.addEventListener('dblclick', e => {
+      const p = mapPoint(svg, e.clientX, e.clientY);
+      zoomAt(p.x, p.y, 1.7);
+    });
+  }
+
+  // ==================== RENDER CATEGORY CHIPS ====================
+  function renderCatChips() {
+    const wrap = $('cat-chips');
+    let html = `<button type="button" class="cat-chip ${state.mapCat === 'all' ? 'active' : ''}" data-mcat="all">✨ All 48 AM Concepts</button>`;
+    CONSTELLATIONS.forEach(c => {
+      html += `<button type="button" class="cat-chip ${state.mapCat === c.id ? 'active' : ''}" data-mcat="${c.id}"><span class="dot" style="background:${c.color};"></span>${escapeHtml(c.name)}</button>`;
+    });
+    wrap.innerHTML = html;
+    wrap.querySelectorAll('.cat-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mapCat = btn.dataset.mcat;
+        state.selectedNodeId = null;
+        renderCatChips();
+        renderMap();
+      });
+    });
+  }
+
+  // ==================== RENDER MAP (RADIAL / PYRAMID / BOOKS) ====================
+  function getCatColor(catId) {
+    if (catId === 'core') return '#d9731a';
+    const c = CONSTELLATIONS.find(x => x.id === catId);
+    return c ? c.color : '#2f7d5b';
+  }
+
+  function renderMap() {
+    const host = $('svg-host');
+    nodeCoords = {};
+    if (state.mapMode === 'radial') renderRadialMap(host);
+    else if (state.mapMode === 'pyramid') renderPyramidMap(host);
+    else renderBookConstellationMap(host);
+  }
+
+  function renderRadialMap(host) {
+    const W = 1200, H = 760, cx = W / 2, cy = H / 2;
+    mdims = { W, H };
+    nodeCoords['am-core'] = { x: cx, y: cy };
+
+    const hubPos = {};
+    CONSTELLATIONS.forEach(c => {
+      const rad = (c.angle * Math.PI) / 180;
+      hubPos[c.id] = { x: cx + Math.cos(rad) * 165, y: cy + Math.sin(rad) * 135, color: c.color, name: c.name, rad };
+    });
+
+    // Place nodes around their constellation hubs in staggered outer arcs (zero overlap)
+    const byCat = {};
+    AM_NODES.filter(n => n.id !== 'am-core').forEach(n => {
+      if (!byCat[n.cat]) byCat[n.cat] = [];
+      byCat[n.cat].push(n);
+    });
+
+    Object.keys(byCat).forEach(catId => {
+      const list = byCat[catId];
+      const h = hubPos[catId];
+      if (!h) return;
+      const count = list.length;
+      const spreadTotal = Math.min(1.05, 0.24 * (count - 1));
+      list.forEach((n, i) => {
+        const frac = count === 1 ? 0 : (i / (count - 1)) - 0.5;
+        const ang = h.rad + frac * spreadTotal;
+        const dist = (i % 2 === 0 ? 155 : 225);
+        nodeCoords[n.id] = {
+          x: cx + Math.cos(ang) * (165 + dist * 0.92),
+          y: cy + Math.sin(ang) * (135 + dist * 0.72)
+        };
+      });
+    });
+
+    let svg = `<svg id="am-main-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow-core" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="coreGrad" cx="35%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="60%" stop-color="#d9731a"/>
+          <stop offset="100%" stop-color="#9a3412"/>
+        </radialGradient>
+      </defs>
+      <g id="am-zoom-g">`;
+
+    // Orbit guide rings
+    svg += `<ellipse cx="${cx}" cy="${cy}" rx="165" ry="135" fill="none" stroke="var(--line)" stroke-dasharray="4 6" stroke-width="1"/>`;
+    svg += `<ellipse cx="${cx}" cy="${cy}" rx="345" ry="270" fill="none" stroke="var(--line)" stroke-dasharray="3 8" stroke-width="1" opacity="0.7"/>`;
+
+    // Center -> Hub curved Bezier lines + animated flow particles
+    CONSTELLATIONS.forEach(c => {
+      const h = hubPos[c.id];
+      const dimmed = state.mapCat !== 'all' && state.mapCat !== c.id;
+      const pathId = `p-hub-${c.id}`;
+      const mx = (cx + h.x) / 2 + (h.y - cy) * 0.12;
+      const my = (cy + h.y) / 2 - (h.x - cx) * 0.12;
+      svg += `<path id="${pathId}" class="am-edge ${dimmed ? 'dimmed' : ''}" d="M ${cx} ${cy} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${h.x.toFixed(1)} ${h.y.toFixed(1)}" fill="none" stroke="${c.color}" stroke-opacity="0.45" stroke-width="2.2"/>`;
+      if (!dimmed) {
+        svg += `<circle r="3" fill="${c.color}" opacity="0.85"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#${pathId}"/></animateMotion></circle>`;
+      }
+    });
+
+    // Hub -> Node curved lines
+    AM_NODES.filter(n => n.id !== 'am-core').forEach(n => {
+      const h = hubPos[n.cat];
+      const p = nodeCoords[n.id];
+      if (!h || !p) return;
+      const dimmed = state.mapCat !== 'all' && state.mapCat !== n.cat;
+      const mx = (h.x + p.x) / 2;
+      const my = (h.y + p.y) / 2;
+      svg += `<path class="am-edge ${dimmed ? 'dimmed' : ''}" data-from="${n.cat}" data-to="${n.id}" d="M ${h.x.toFixed(1)} ${h.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}" fill="none" stroke="${h.color}" stroke-opacity="0.32" stroke-width="1.4"/>`;
+    });
+
+    // Cross-links for selected node
+    if (state.selectedNodeId) {
+      const sel = AM_NODES.find(x => x.id === state.selectedNodeId);
+      const sp = nodeCoords[state.selectedNodeId];
+      if (sel && sp && sel.links) {
+        sel.links.forEach(tid => {
+          const tp = nodeCoords[tid];
+          const tn = AM_NODES.find(x => x.id === tid);
+          if (!tp || !tn) return;
+          const cls = tn.stratum === 'upline' ? 'hl-up' : (tn.stratum === 'downline' ? 'hl-down' : 'hl-cross');
+          const mx = (sp.x + tp.x) / 2;
+          const my = (sp.y + tp.y) / 2 - 22;
+          svg += `<path class="am-edge ${cls}" d="M ${sp.x.toFixed(1)} ${sp.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${tp.x.toFixed(1)} ${tp.y.toFixed(1)}" fill="none"/>`;
+        });
+      }
+    }
+
+    // Draw 8 Constellation Hub Badges
+    CONSTELLATIONS.forEach(c => {
+      const h = hubPos[c.id];
+      const dimmed = state.mapCat !== 'all' && state.mapCat !== c.id;
+      svg += `<g class="am-node ${dimmed ? 'dimmed' : ''}" data-hub="${c.id}">
+        <circle cx="${h.x.toFixed(1)}" cy="${h.y.toFixed(1)}" r="22" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="2"/>
+        <text x="${h.x.toFixed(1)}" y="${(h.y + 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${c.color}">${escapeHtml(c.name.split(' ')[0])}</text>
+      </g>`;
+    });
+
+    // Draw 47 Concept Nodes
+    AM_NODES.filter(n => n.id !== 'am-core').forEach(n => {
+      const p = nodeCoords[n.id];
+      const col = getCatColor(n.cat);
+      const isSel = state.selectedNodeId === n.id;
+      const isLinked = state.selectedNodeId && (AM_NODES.find(x => x.id === state.selectedNodeId)?.links || []).includes(n.id);
+      const dimmed = (state.mapCat !== 'all' && state.mapCat !== n.cat) || (state.selectedNodeId && !isSel && !isLinked);
+      const r = isSel ? 11 : 7.5;
+      svg += `<g class="am-node ${dimmed ? 'dimmed' : ''}" data-nid="${n.id}">
+        <circle class="node-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="${isSel ? 3 : 1.8}"/>
+        <text x="${p.x.toFixed(1)}" y="${(p.y - r - 5).toFixed(1)}" text-anchor="middle" font-size="${isSel ? 11.5 : 10}" font-weight="${isSel ? 800 : 650}" fill="currentColor">${escapeHtml(n.label)}</text>
+      </g>`;
+    });
+
+    // Glowing Center Core: AM / ĀM
+    svg += `<g class="am-node" data-nid="am-core">
+      <circle cx="${cx}" cy="${cy}" r="42" fill="url(#coreGrad)" filter="url(#glow-core)" stroke="#fff" stroke-width="3.5"/>
+      <text x="${cx}" y="${cy + 1}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Georgia,serif">AM · ĀM</text>
+      <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fef3c7" letter-spacing="0.06em">COSMIC YES</text>
+    </g></g></svg>`;
+
+    host.innerHTML = svg;
+    const svgEl = host.querySelector('svg');
+    mfit = { k: 0.94, x: W * 0.03, y: H * 0.03 };
+    if (!state.selectedNodeId) { mv = { ...mfit }; applyMapTransform(); } else { applyMapTransform(); }
+    bindSvgPanZoom(svgEl);
+    bindNodeClicks(svgEl);
+  }
+
+  function renderPyramidMap(host) {
+    const W = 1220, H = 740;
+    mdims = { W, H };
+
+    const strata = [
+      { key: 'upline',   y: 120, title: '▲ UPLINE — Consciousness, Principles, Standards, Empty-Mind Clarity & Planning', bg: 'rgba(217,115,26,0.08)', stroke: '#d9731a' },
+      { key: 'core',     y: 360, title: '◆ CORE BRIDGE — AM / ĀM Hub, Inquiry, Chakra Bījas & Translators',              bg: 'rgba(2,132,199,0.07)',  stroke: '#0284c7' },
+      { key: 'downline', y: 600, title: '▼ DOWNLINE — Ground Execution, 5S Cleanliness, Homes, Ponds & Weakest Links',  bg: 'rgba(47,125,91,0.08)',  stroke: '#2f7d5b' }
+    ];
+
+    strata.forEach(st => {
+      const items = AM_NODES.filter(n => n.stratum === st.key && (state.mapCat === 'all' || n.cat === state.mapCat || n.id === 'am-core'));
+      const perRow = Math.ceil(items.length / 2);
+      items.forEach((n, i) => {
+        const row = Math.floor(i / perRow);
+        const colIdx = i % perRow;
+        const colsInRow = row === 0 ? Math.min(perRow, items.length) : (items.length - perRow);
+        const xSpan = W - 180;
+        const x = 90 + (colsInRow <= 1 ? xSpan / 2 : (colIdx / (colsInRow - 1)) * xSpan);
+        const y = st.y + (row === 0 ? -24 : 38);
+        nodeCoords[n.id] = { x, y };
+      });
+    });
+
+    let svg = `<svg id="am-main-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><g id="am-zoom-g">`;
+
+    // Draw 3 Horizontal Stratum Bands
+    strata.forEach(st => {
+      svg += `<rect x="24" y="${st.y - 84}" width="${W - 48}" height="176" rx="16" fill="${st.bg}" stroke="${st.stroke}" stroke-opacity="0.35" stroke-width="1.5"/>`;
+      svg += `<text x="42" y="${st.y - 62}" font-size="11.5" font-weight="800" fill="${st.stroke}" letter-spacing="0.04em">${escapeHtml(st.title)}</text>`;
+    });
+
+    // Draw Upline -> Core -> Downline Edges
+    AM_NODES.forEach(n => {
+      const p1 = nodeCoords[n.id];
+      if (!p1 || !n.links) return;
+      n.links.forEach(tid => {
+        const p2 = nodeCoords[tid];
+        if (!p2) return;
+        const isSel = state.selectedNodeId === n.id || state.selectedNodeId === tid;
+        const dimmed = state.selectedNodeId && !isSel;
+        let cls = '';
+        if (isSel) {
+          const other = AM_NODES.find(x => x.id === (state.selectedNodeId === n.id ? tid : n.id));
+          cls = other.stratum === 'upline' ? 'hl-up' : (other.stratum === 'downline' ? 'hl-down' : 'hl-cross');
+        }
+        const mx = (p1.x + p2.x) / 2;
+        const my = (p1.y + p2.y) / 2;
+        svg += `<path class="am-edge ${dimmed ? 'dimmed' : ''} ${cls}" d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" fill="none" stroke="var(--mute)" stroke-opacity="${isSel ? 0.9 : 0.16}" stroke-width="${isSel ? 2.2 : 1}"/>`;
+      });
+    });
+
+    // Draw Nodes
+    AM_NODES.forEach(n => {
+      const p = nodeCoords[n.id];
+      if (!p) return;
+      const col = getCatColor(n.cat);
+      const isCore = n.id === 'am-core';
+      const isSel = state.selectedNodeId === n.id;
+      const isLinked = state.selectedNodeId && (AM_NODES.find(x => x.id === state.selectedNodeId)?.links || []).includes(n.id);
+      const dimmed = state.selectedNodeId && !isSel && !isLinked;
+      const r = isCore ? 20 : (isSel ? 11 : 8);
+      svg += `<g class="am-node ${dimmed ? 'dimmed' : ''}" data-nid="${n.id}">
+        <circle class="node-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="${isCore || isSel ? 3 : 1.6}"/>
+        <text x="${p.x.toFixed(1)}" y="${(p.y - r - 5).toFixed(1)}" text-anchor="middle" font-size="${isCore ? 12 : 9.8}" font-weight="${isCore || isSel ? 800 : 650}" fill="currentColor">${escapeHtml(n.label)}</text>
+      </g>`;
+    });
+
+    svg += `</g></svg>`;
+    host.innerHTML = svg;
+    const svgEl = host.querySelector('svg');
+    mfit = { k: 0.98, x: 10, y: 8 };
+    if (!state.selectedNodeId) { mv = { ...mfit }; applyMapTransform(); } else { applyMapTransform(); }
+    bindSvgPanZoom(svgEl);
+    bindNodeClicks(svgEl);
+  }
+
+  function renderBookConstellationMap(host) {
+    const W = 1200, H = 740, cx = W / 2, cy = H / 2;
+    mdims = { W, H };
+    const cats = [...new Set(BOOKS_CATALOG.map(b => b.cat))];
+    const colors = ['#d9731a', '#2f7d5b', '#0284c7', '#7c3aed', '#b45309'];
+    let svg = `<svg id="am-main-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><g id="am-zoom-g">`;
+
+    cats.forEach((cat, ci) => {
+      const ang = (-90 + ci * (360 / cats.length)) * Math.PI / 180;
+      const hx = cx + Math.cos(ang) * 160, hy = cy + Math.sin(ang) * 130;
+      const col = colors[ci % colors.length];
+      svg += `<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="${col}" stroke-opacity="0.4" stroke-width="2"/>`;
+      const items = BOOKS_CATALOG.filter(b => b.cat === cat);
+      items.forEach((b, bi) => {
+        const ring = Math.floor(bi / 6);
+        const idxInRing = bi % 6;
+        const a = ang + (idxInRing - 2.5) * 0.24;
+        const dist = 115 + ring * 75;
+        const bx = hx + Math.cos(a) * dist * 1.15;
+        const by = hy + Math.sin(a) * dist * 0.85;
+        svg += `<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="0.28" stroke-dasharray="3 3"/>`;
+        const shortT = b.title.split(':')[0].slice(0, 18);
+        svg += `<g class="am-node" data-bookasin="${b.asin}">
+          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="${col}" stroke="#fff" stroke-width="1.4"/>
+          <text x="${bx.toFixed(1)}" y="${(by - 9).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="600" fill="currentColor">${escapeHtml(shortT)}</text>
+        </g>`;
+      });
+      svg += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="20" fill="${col}" fill-opacity="0.18" stroke="${col}" stroke-width="2"/>`;
+      svg += `<text x="${hx.toFixed(1)}" y="${(hy + 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${col}">${escapeHtml(cat.split(' ')[0])}</text>`;
+    });
+
+    svg += `<circle cx="${cx}" cy="${cy}" r="34" fill="var(--acc)" stroke="#fff" stroke-width="3"/>`;
+    svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Georgia,serif">60+ Books</text>`;
+    svg += `</g></svg>`;
+    host.innerHTML = svg;
+    const svgEl = host.querySelector('svg');
+    mfit = { k: 0.85, x: W * 0.075, y: H * 0.075 };
+    mv = { ...mfit }; applyMapTransform();
+    bindSvgPanZoom(svgEl);
+    svgEl.querySelectorAll('[data-bookasin]').forEach(el => {
+      el.addEventListener('click', () => {
+        const b = BOOKS_CATALOG.find(x => x.asin === el.dataset.bookasin);
+        if (b) {
+          window.open(`https://www.amazon.${state.amazonCountry}/dp/${b.asin}`, '_blank', 'noopener');
+        }
+      });
+    });
+  }
+
+  function bindNodeClicks(svgEl) {
+    svgEl.querySelectorAll('[data-nid]').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.nid;
+        state.selectedNodeId = id;
+        renderMap();
+        focusNodeOnMap(id, 1.85);
+        openInspector(id);
+      });
+    });
+    svgEl.querySelectorAll('[data-hub]').forEach(el => {
+      el.addEventListener('click', () => {
+        state.mapCat = state.mapCat === el.dataset.hub ? 'all' : el.dataset.hub;
+        state.selectedNodeId = null;
+        renderCatChips();
+        renderMap();
+      });
+    });
+  }
+
+  // ==================== GUIDED AM TOUR ====================
+  function showTourStep(idx) {
+    state.tourIndex = (idx + TOUR_STOPS.length) % TOUR_STOPS.length;
+    const stop = TOUR_STOPS[state.tourIndex];
+    if (state.mapMode === 'books') {
+      state.mapMode = 'radial';
+      document.querySelectorAll('.map-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mapmode === 'radial'));
+    }
+    state.mapCat = 'all';
+    state.selectedNodeId = stop.id;
+    renderCatChips();
+    renderMap();
+    focusNodeOnMap(stop.id, 2.1);
+    $('tour-step').textContent = `Stop ${state.tourIndex + 1} of ${TOUR_STOPS.length}`;
+    $('tour-title').textContent = stop.title;
+    $('tour-desc').textContent = stop.desc;
+    $('tour-bar').classList.add('open');
+  }
+
+  function startTour() {
+    state.tourActive = true;
+    state.tourPaused = false;
+    $('tour-pause').textContent = '⏸ Pause';
+    showTourStep(0);
+    clearInterval(state.tourTimer);
+    state.tourTimer = setInterval(() => {
+      if (!state.tourPaused && state.tourActive) showTourStep(state.tourIndex + 1);
+    }, 6500);
+  }
+
+  function stopTour() {
+    state.tourActive = false;
+    clearInterval(state.tourTimer);
+    $('tour-bar').classList.remove('open');
+  }
+
+  // ==================== AM NODE & WIKI INSPECTOR ====================
+  let currentInspNode = null;
+  let currentInspTab = 'overview';
+
+  function openInspector(nodeIdOrLabel) {
+    const node = AM_NODES.find(n => n.id === nodeIdOrLabel || n.label.toLowerCase() === String(nodeIdOrLabel).toLowerCase()) || {
+      id: 'am-core', label: nodeIdOrLabel, cat: 'core', stratum: 'core', wiki: nodeIdOrLabel, chap: 'ed1-vol1',
+      idea: 'Concept connected to the Aam Way 7-Edition Encyclopedia.',
+      upline: 'Conscious principles and shared standards.',
+      downline: 'Practical neighbourhood action.',
+      links: ['am-core']
+    };
+    currentInspNode = node;
+    const col = getCatColor(node.cat);
+    $('insp-cat').textContent = node.cat.toUpperCase() + ' · ' + node.stratum.toUpperCase();
+    $('insp-cat').style.background = col + '22';
+    $('insp-cat').style.color = col;
+    $('insp-title').textContent = node.label;
+    $('inspector-panel').classList.add('open');
+    renderInspectorTab('overview');
+  }
+
+  async function renderInspectorTab(tab) {
+    currentInspTab = tab;
+    document.querySelectorAll('.insp-tab').forEach(b => b.classList.toggle('active', b.dataset.itab === tab));
+    const body = $('insp-body');
+    const n = currentInspNode;
+    if (!n) return;
+
+    if (tab === 'overview') {
+      const connHtml = (n.links || []).map(lid => {
+        const ln = AM_NODES.find(x => x.id === lid);
+        return ln ? `<button type="button" class="conn-chip" data-fly="${ln.id}">${escapeHtml(ln.label)}</button>` : '';
+      }).join('');
+      body.innerHTML = `
+        <div class="insp-box"><b>One-Word Big Idea</b>${escapeHtml(n.idea)}</div>
+        <div class="insp-box" style="border-left:3px solid #d9731a;"><b>▲ Upline (What Guides It)</b>${escapeHtml(n.upline)}</div>
+        <div class="insp-box" style="border-left:3px solid #2f7d5b;"><b>▼ Downline (Ground Action)</b>${escapeHtml(n.downline)}</div>
+        <div style="margin:12px 0;">
+          <b style="font-size:.76rem;text-transform:uppercase;color:var(--mute);">Connected AM Words (click to fly):</b>
+          <div class="conn-chips">${connHtml}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button type="button" class="icon-btn primary" id="insp-read-btn">📖 Read in Book</button>
+          <button type="button" class="icon-btn green" id="insp-map-btn">🎯 Show on AM Map</button>
+        </div>
+      `;
+      body.querySelectorAll('[data-fly]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.fly;
+          if (state.view !== 'am-universe-view') switchView('am-universe-view');
+          state.selectedNodeId = tid;
+          renderMap();
+          focusNodeOnMap(tid, 2.0);
+          openInspector(tid);
+        });
+      });
+      $('insp-read-btn').addEventListener('click', () => {
+        state.activeChapId = n.chap || 'ed1-vol1';
+        $('inspector-panel').classList.remove('open');
+        switchView('reader-view');
+        renderNav();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      $('insp-map-btn').addEventListener('click', () => {
+        switchView('am-universe-view');
+        state.selectedNodeId = n.id;
+        renderMap();
+        focusNodeOnMap(n.id, 2.0);
+      });
+    } else if (tab === 'wiki') {
+      body.innerHTML = `<p style="color:var(--mute);">⏳ Loading live Wikipedia summary...</p>`;
+      const title = encodeURIComponent((n.wiki || n.label).replace(/ /g, '_'));
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${title}`);
+        if (res.ok) {
+          const d = await res.json();
+          if (d && d.extract) {
+            body.innerHTML = `
+              ${d.thumbnail?.source ? `<img src="${d.thumbnail.source}" alt="${escapeHtml(n.label)}" class="wiki-thumb">` : ''}
+              <p>${escapeHtml(d.extract)}</p>
+              <p><a href="${d.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${title}`}" target="_blank" rel="noopener" style="font-weight:700;">Read full Wikipedia article ↗</a></p>
+            `;
+            return;
+          }
+        }
+      } catch(e) {}
+      body.innerHTML = `<p>${escapeHtml(n.idea)}</p><p><a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(n.label)}" target="_blank" rel="noopener" style="font-weight:700;">Search Wikipedia for "${escapeHtml(n.label)}" ↗</a></p>`;
+    } else if (tab === 'books') {
+      const dom = state.amazonCountry;
+      const related = BOOKS_CATALOG.filter(b =>
+        b.title.toLowerCase().includes(n.label.split(' ')[0].toLowerCase()) ||
+        (n.cat === 'mother' && b.cat === 'Amma-Son & Consciousness') ||
+        (n.cat === 'water' && b.cat === 'Food, Farming & Healing') ||
+        (n.cat === 'wealth' && b.cat === 'Journalism & Econology')
+      ).slice(0, 6);
+      body.innerHTML = `<p style="font-size:.82rem;color:var(--mute);margin-top:0;">Related titles on <strong>amazon.${dom}</strong>:</p>` +
+        (related.length ? related : BOOKS_CATALOG.slice(0, 4)).map(b => `
+          <div class="book-card" style="margin-bottom:8px;">
+            <h4>${escapeHtml(b.title)}</h4>
+            <div class="bk-foot">
+              <span class="asin-badge notranslate">${b.asin}</span>
+              <a href="https://www.amazon.${dom}/dp/${b.asin}" target="_blank" rel="noopener" style="font-size:.8rem;font-weight:700;">Open amazon.${dom} ↗</a>
+            </div>
+          </div>
+        `).join('');
+    }
+  }
+
+  // ==================== BOOK READER & AUTO-LINKING ====================
+  function getActiveChap() {
+    return state.chapters.find(c => c.id === state.activeChapId) || state.chapters[0];
+  }
+
+  function linkifyBookText(raw) {
+    let html = escapeHtml(raw);
+    const terms = AM_NODES.map(n => ({ key: n.label.split('(')[0].trim(), id: n.id }))
+      .filter(t => t.key.length >= 3 && t.key !== 'AM / ĀM')
+      .sort((a, b) => b.key.length - a.key.length);
+    const placeholders = [];
+    terms.forEach(t => {
+      const esc = t.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`\\b(${esc})\\b`, 'gi');
+      let done = false;
+      html = html.replace(re, m => {
+        if (done) return m;
+        done = true;
+        const idx = placeholders.length;
+        placeholders.push(`<span class="wiki-term" data-nodeid="${t.id}" tabindex="0" role="button">${m}</span>`);
+        return `@@AM_${idx}@@`;
+      });
+    });
+    placeholders.forEach((tag, i) => { html = html.replace(`@@AM_${i}@@`, tag); });
+    return html;
+  }
+
+  function renderNav(filter = '') {
+    const q = filter.trim().toLowerCase();
+    const list = $('nav-list');
+    list.innerHTML = '';
+    const groups = {};
+    state.chapters.forEach(ch => {
+      if (q && !ch.title.toLowerCase().includes(q) && !ch.edition.toLowerCase().includes(q)) return;
+      if (!groups[ch.edition]) groups[ch.edition] = [];
+      groups[ch.edition].push(ch);
+    });
+    Object.keys(groups).forEach(ed => {
+      const grp = document.createElement('div');
+      grp.className = 'ed-group';
+      grp.innerHTML = `<div class="ed-title"><span>${escapeHtml(ed)}</span><span>${groups[ed].length}</span></div>`;
+      groups[ed].forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chap-btn' + (ch.id === state.activeChapId ? ' active' : '');
+        btn.innerHTML = `${escapeHtml(ch.title)}<small>${escapeHtml(ch.kicker)}</small>`;
+        btn.addEventListener('click', () => {
+          state.activeChapId = ch.id;
+          closeSidebar();
+          switchView('reader-view');
+          renderNav($('nav-search').value);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        grp.appendChild(btn);
+      });
+      list.appendChild(grp);
+    });
+  }
+
+  let pendingNoteTarget = null;
+  function renderChapter() {
+    const chap = getActiveChap();
+    const box = $('reader-content');
+    let html = `
+      <div class="chapter-header">
+        <span class="chapter-kicker">${escapeHtml(chap.kicker)}</span>
+        <h1>${escapeHtml(chap.title)}</h1>
+        <p class="chapter-subtitle">${escapeHtml(chap.subtitle)}</p>
+      </div>
+    `;
+    chap.blocks.forEach((blk, idx) => {
+      if (blk.type === 'widget' && blk.widget === 'calc7sale') {
+        html += `
+          <div class="widget-card">
+            <h3>🧮 Interactive 7-Sale Breakeven &amp; Surplus Calculator</h3>
+            <p style="font-size:.84rem;color:var(--mute);margin:0 0 10px;">Wave 1 Direct (20%) · Wave 2 Ripple (10%) · Wave 3 Ripple (5%).</p>
+            <div class="calc-grid">
+              <div class="calc-field"><label>Book Price (₹)</label><input type="number" id="c-price" value="500" min="50" step="50"></div>
+              <div class="calc-field"><label>Wave 1 Direct</label><input type="number" id="c-w1" value="3" min="0"></div>
+              <div class="calc-field"><label>Wave 2 Ripple</label><input type="number" id="c-w2" value="4" min="0"></div>
+              <div class="calc-field"><label>Wave 3 Ripple</label><input type="number" id="c-w3" value="0" min="0"></div>
+            </div>
+            <div class="calc-result">
+              <div class="calc-stat"><b id="c-total">7</b><span>Total Sales</span></div>
+              <div class="calc-stat"><b id="c-earn">₹500</b><span>Reader Credits</span></div>
+              <div class="calc-stat"><b id="c-net">₹0 (100%)</b><span>Net Return</span></div>
+            </div>
+          </div>`;
+        return;
+      }
+      const mk = (state.marks[chap.id] || {})[idx] || {};
+      const linked = linkifyBookText(blk.text);
+      const inner = blk.type === 'quote' ? `<div class="quote-box">${linked}</div>` : `<p style="margin:0;">${linked}</p>`;
+      html += `
+        <div class="para-block ${mk.hl ? 'hl' : ''}" data-bidx="${idx}">
+          ${inner}
+          ${mk.note ? `<div class="para-note">📝 ${escapeHtml(mk.note)}</div>` : ''}
+          <div class="para-tools">
+            <button type="button" class="pt-btn" data-pact="hl" data-bidx="${idx}">${mk.hl ? '✖ Unhighlight' : '🖍 Highlight'}</button>
+            <button type="button" class="pt-btn" data-pact="note" data-bidx="${idx}">${mk.note ? '📝 Edit Note' : '📝 Note'}</button>
+            <button type="button" class="pt-btn" data-pact="speak" data-bidx="${idx}">🔊 Speak</button>
+            <button type="button" class="pt-btn" data-pact="map" data-bidx="${idx}">🎯 Map It</button>
+          </div>
+        </div>`;
+    });
+    box.innerHTML = html;
+
+    // Bind interactive elements
+    box.querySelectorAll('.wiki-term').forEach(el => {
+      el.addEventListener('click', () => openInspector(el.dataset.nodeid));
+    });
+    box.querySelectorAll('.pt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bidx = parseInt(btn.dataset.bidx, 10);
+        const act = btn.dataset.pact;
+        if (act === 'hl') {
+          if (!state.marks[chap.id]) state.marks[chap.id] = {};
+          const cur = state.marks[chap.id][bidx] || {};
+          cur.hl = !cur.hl;
+          state.marks[chap.id][bidx] = cur;
+          saveMarks(); renderChapter();
+        } else if (act === 'note') {
+          pendingNoteTarget = { chapId: chap.id, bidx };
+          $('note-textarea').value = ((state.marks[chap.id] || {})[bidx] || {}).note || '';
+          $('modal-note').classList.add('open');
+        } else if (act === 'speak') {
+          speakText(chap.blocks[bidx].text);
+        } else if (act === 'map') {
+          const match = AM_NODES.find(n => n.chap === chap.id) || AM_NODES[0];
+          switchView('am-universe-view');
+          state.selectedNodeId = match.id;
+          renderMap();
+          focusNodeOnMap(match.id, 2.0);
+        }
+      });
+    });
+
+    if ($('c-price')) {
+      const upd = () => {
+        const p = Math.max(0, +$('c-price').value || 0);
+        const w1 = Math.max(0, +$('c-w1').value || 0), w2 = Math.max(0, +$('c-w2').value || 0), w3 = Math.max(0, +$('c-w3').value || 0);
+        const earned = Math.round(w1 * p * 0.2 + w2 * p * 0.1 + w3 * p * 0.05);
+        const net = earned - p;
+        $('c-total').textContent = w1 + w2 + w3;
+        $('c-earn').textContent = '₹' + earned;
+        $('c-net').textContent = (net >= 0 ? '+₹' + net : '-₹' + Math.abs(net)) + ` (${p ? Math.round(earned/p*100) : 0}%)`;
+      };
+      ['c-price','c-w1','c-w2','c-w3'].forEach(id => $(id).addEventListener('input', upd));
+      upd();
+    }
+
+    // Chapter prev/next footer
+    const ci = state.chapters.findIndex(c => c.id === chap.id);
+    const prev = state.chapters[ci - 1], next = state.chapters[ci + 1];
+    $('chap-footer-nav').innerHTML = `
+      ${prev ? `<button type="button" class="icon-btn" id="ch-prev">← ${escapeHtml(prev.title.slice(0,26))}...</button>` : '<span></span>'}
+      ${next ? `<button type="button" class="icon-btn primary" id="ch-next">${escapeHtml(next.title.slice(0,26))}... →</button>` : '<span></span>'}
+    `;
+    if (prev) $('ch-prev').addEventListener('click', () => { state.activeChapId = prev.id; renderNav(); renderChapter(); window.scrollTo({top:0,behavior:'smooth'}); });
+    if (next) $('ch-next').addEventListener('click', () => { state.activeChapId = next.id; renderNav(); renderChapter(); window.scrollTo({top:0,behavior:'smooth'}); });
+  }
+
+  // ==================== 60+ BOOK CATALOG VIEW ====================
+  function renderCatalogView() {
+    const fSel = $('cat-filter'), cSel = $('cat-country');
+    if (!fSel.options.length) {
+      ['All', ...new Set(BOOKS_CATALOG.map(b => b.cat))].forEach(c => fSel.add(new Option(c, c)));
+      AMAZON_COUNTRIES.forEach(([code, lbl]) => cSel.add(new Option(lbl, code, false, code === state.amazonCountry)));
+    }
+    const q = ($('cat-search').value || '').trim().toLowerCase();
+    const cat = fSel.value || 'All';
+    const dom = state.amazonCountry;
+    const filtered = BOOKS_CATALOG.filter(b => (cat === 'All' || b.cat === cat) && (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.asin.toLowerCase().includes(q)));
+    $('catalog-grid').innerHTML = filtered.map(b => `
+      <div class="book-card">
+        <div>
+          <span class="bk-cat">${escapeHtml(b.cat)}</span>
+          <h4>${escapeHtml(b.title)}</h4>
+          <div class="bk-auth">by ${escapeHtml(b.author)}</div>
+        </div>
+        <div class="bk-foot">
+          <span class="asin-badge notranslate">${escapeHtml(b.asin)}</span>
+          <a href="https://www.amazon.${dom}/dp/${b.asin}" target="_blank" rel="noopener" style="font-size:.8rem;font-weight:700;">Open amazon.${dom} ↗</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ==================== UNIVERSAL FILE UPLOAD (PDF / DOCX / TXT / MD / HTML) ====================
+  async function handleFileUpload(file) {
+    if (!file) return;
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const prog = $('up-prog-wrap'), fill = $('up-fill'), st = $('up-status'), pct = $('up-pct');
+    const setP = (v, msg) => { prog.style.display = 'block'; fill.style.width = v + '%'; pct.textContent = Math.round(v) + '%'; st.textContent = msg; };
+
+    try {
+      setP(10, `Reading ${file.name}...`);
+      let blocks = [];
+      if (ext === 'pdf' && window.pdfjsLib) {
+        const buf = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          const txt = tc.items.map(i => i.str).join(' ').replace(/\s+/g, ' ').trim();
+          if (txt) blocks.push({ type: 'p', text: `[Page ${p}] ${txt}` });
+          setP(10 + (p / pdf.numPages) * 85, `Extracting page ${p} of ${pdf.numPages}...`);
+        }
+      } else {
+        const raw = await file.text();
+        const clean = ext === 'html' || ext === 'htm' ? (new DOMParser().parseFromString(raw, 'text/html').body.innerText || raw) : raw;
+        blocks = clean.split(/\n\s*\n/).map(t => ({ type: 'p', text: t.trim() })).filter(b => b.text);
+      }
+      if (!blocks.length) { showToast('No readable text found in file.'); prog.style.display = 'none'; return; }
+      const newChap = {
+        id: 'up-' + Date.now(), edition: '📄 Uploaded Library', kicker: `Uploaded ${ext.toUpperCase()}`,
+        title: file.name.replace(/\.[^.]+$/, ''), subtitle: `Extracted locally from ${file.name}.`, blocks
+      };
+      state.chapters.unshift(newChap);
+      state.activeChapId = newChap.id;
+      saveUploadedBook(newChap);
+      $('modal-upload').classList.remove('open');
+      prog.style.display = 'none';
+      renderNav();
+      switchView('reader-view');
+      showToast(`Loaded "${file.name}" (${blocks.length} sections)!`);
+    } catch(e) {
+      prog.style.display = 'none';
+      showToast('Could not parse file. Try Paste Text.');
+    }
+  }
+
+  // ==================== WEB SPEECH, EXPORT SVG/PDF/MD & SEARCH ====================
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) { showToast('Speech not supported in this browser.'); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.onstart = () => { state.speaking = true; $('listen-lbl').textContent = 'Stop'; $('btn-listen').classList.add('active'); };
+    u.onend = u.onerror = () => { state.speaking = false; $('listen-lbl').textContent = 'Listen'; $('btn-listen').classList.remove('active'); };
+    window.speechSynthesis.speak(u);
+  }
+
+  function exportSvgMap() {
+    const svgEl = $('svg-host').querySelector('svg');
+    if (!svgEl) { showToast('Switch to AM Universe Map first.'); return; }
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('style', 'background:#fbf7ef;font-family:system-ui,sans-serif;');
+    const blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `aam-way-am-universe-${state.mapMode}.svg`;
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('High-res AM Universe SVG downloaded!');
+  }
+
+  function downloadMarkdown() {
+    let md = '# Aam Way — The AM Universe (7-Edition Encyclopedia)\n\n';
+    state.chapters.forEach(ch => {
+      md += `## ${ch.title}\n\n`;
+      ch.blocks.forEach(b => { if (b.text) md += b.text + '\n\n'; });
+    });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    a.download = 'aam-way-7-editions.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    $('modal-export').classList.remove('open');
+    showToast('Markdown downloaded!');
+  }
+
+  function renderSearchModal() {
+    const q = ($('sr-input').value || '').trim().toLowerCase();
+    const box = $('sr-results');
+    if (q.length < 2) { box.innerHTML = '<p style="color:var(--mute);font-size:.85rem;">Type at least 2 characters to search all 7 editions and uploaded books.</p>'; return; }
+    const hits = [];
+    state.chapters.forEach(ch => {
+      ch.blocks.forEach((b, i) => {
+        if (b.text && b.text.toLowerCase().includes(q)) hits.push({ ch, i, text: b.text });
+      });
+    });
+    box.innerHTML = hits.length ? hits.slice(0, 60).map((h, k) =>
+      `<button type="button" class="sr-item" data-hk="${k}"><strong>${escapeHtml(h.ch.title)}</strong><div>${escapeHtml(h.text.slice(0, 150))}...</div></button>`
+    ).join('') : '<p style="color:var(--mute);">No matches found.</p>';
+    box.querySelectorAll('.sr-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const h = hits[+btn.dataset.hk];
+        state.activeChapId = h.ch.id;
+        $('modal-search').classList.remove('open');
+        switchView('reader-view');
+        renderNav();
+      });
+    });
+  }
+
+  function renderMarksModal() {
+    const rows = [];
+    state.chapters.forEach(ch => {
+      const m = state.marks[ch.id];
+      if (!m) return;
+      Object.keys(m).forEach(k => {
+        if (m[k].hl || m[k].note) rows.push({ ch, idx: +k, mk: m[k], text: (ch.blocks[+k] || {}).text || '' });
+      });
+    });
+    $('mk-cnt').textContent = rows.length ? `(${rows.length})` : '';
+    $('mk-results').innerHTML = rows.length ? rows.map((r, i) =>
+      `<button type="button" class="sr-item" data-rk="${i}"><strong>${escapeHtml(r.ch.title)}</strong> ${r.mk.hl ? '🖍' : ''}<div>${escapeHtml(r.text.slice(0, 130))}...</div>${r.mk.note ? `<div class="para-note">📝 ${escapeHtml(r.mk.note)}</div>` : ''}</button>`
+    ).join('') : '<p style="color:var(--mute);font-size:.86rem;">No highlights or notes yet.</p>';
+    $('mk-results').querySelectorAll('.sr-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const r = rows[+btn.dataset.rk];
+        state.activeChapId = r.ch.id;
+        $('modal-search').classList.remove('open');
+        switchView('reader-view');
+      });
+    });
+  }
+
+  // ==================== EVENT WIRING ====================
+  function openSidebar() { $('sidebar').classList.add('open'); $('sidebar-backdrop').classList.add('open'); }
+  function closeSidebar() { $('sidebar').classList.remove('open'); $('sidebar-backdrop').classList.remove('open'); }
+
+  $('btn-drawer').addEventListener('click', openSidebar);
+  $('close-sidebar').addEventListener('click', closeSidebar);
+  $('sidebar-backdrop').addEventListener('click', closeSidebar);
+  $('btn-home').addEventListener('click', () => switchView('am-universe-view'));
+  $('nav-search').addEventListener('input', e => renderNav(e.target.value));
+
+  document.querySelectorAll('.view-pill').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+
+  document.querySelectorAll('.map-mode-btn[data-mapmode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mapMode = btn.dataset.mapmode;
+      state.selectedNodeId = null;
+      document.querySelectorAll('.map-mode-btn[data-mapmode]').forEach(b => b.classList.toggle('active', b === btn));
+      renderMap();
+    });
+  });
+
+  $('map-search').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) { state.selectedNodeId = null; renderMap(); return; }
+    const found = AM_NODES.find(n => n.label.toLowerCase().includes(q) || n.idea.toLowerCase().includes(q));
+    if (found) {
+      if (state.mapMode === 'books') { state.mapMode = 'radial'; }
+      state.selectedNodeId = found.id;
+      renderMap();
+      focusNodeOnMap(found.id, 2.0);
+    }
+  });
+
+  $('mz-in').addEventListener('click', () => zoomAt(mdims.W / 2, mdims.H / 2, 1.35));
+  $('mz-out').addEventListener('click', () => zoomAt(mdims.W / 2, mdims.H / 2, 1 / 1.35));
+  $('mz-fit').addEventListener('click', () => { state.selectedNodeId = null; renderMap(); animateViewTo(mfit.k, mfit.x, mfit.y, 400); });
+  $('mz-full').addEventListener('click', () => $('canvas-stage').classList.toggle('fullscreen'));
+
+  $('btn-start-tour').addEventListener('click', startTour);
+  $('tour-exit').addEventListener('click', stopTour);
+  $('tour-next').addEventListener('click', () => showTourStep(state.tourIndex + 1));
+  $('tour-prev').addEventListener('click', () => showTourStep(state.tourIndex - 1));
+  $('tour-pause').addEventListener('click', () => {
+    state.tourPaused = !state.tourPaused;
+    $('tour-pause').textContent = state.tourPaused ? '▶ Resume' : '⏸ Pause';
+  });
+
+  $('close-inspector').addEventListener('click', () => $('inspector-panel').classList.remove('open'));
+  document.querySelectorAll('.insp-tab').forEach(btn => btn.addEventListener('click', () => renderInspectorTab(btn.dataset.itab)));
+
+  // Theme
+  const themes = ['light', 'sepia', 'dark'];
+  $('btn-theme').addEventListener('click', () => {
+    state.theme = themes[(themes.indexOf(state.theme) + 1) % themes.length];
+    document.documentElement.setAttribute('data-theme', state.theme);
+    showToast(`Theme: ${state.theme.charAt(0).toUpperCase() + state.theme.slice(1)}`);
+  });
+
+  // Google Translate Reset
+  $('btn-show-original').addEventListener('click', () => {
+    const sel = document.querySelector('select.goog-te-combo');
+    if (sel) { sel.value = ''; sel.dispatchEvent(new Event('change')); }
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    showToast('Reset to Original English');
+  });
+
+  $('btn-10x-scan').addEventListener('click', () => {
+    switchView('reader-view');
+    showToast('All 48 AM Universe concepts are live-linked across all 7 Editions!');
+  });
+  $('btn-export-svg').addEventListener('click', exportSvgMap);
+  $('btn-dl-svg-modal').addEventListener('click', () => { $('modal-export').classList.remove('open'); exportSvgMap(); });
+
+  // Listen
+  $('btn-listen').addEventListener('click', () => {
+    if (state.speaking) { window.speechSynthesis.cancel(); state.speaking = false; $('listen-lbl').textContent = 'Listen'; $('btn-listen').classList.remove('active'); return; }
+    const chap = getActiveChap();
+    speakText(chap.blocks.map(b => b.text || '').join('. '));
+  });
+
+  // Modals
+  $('btn-upload').addEventListener('click', () => $('modal-upload').classList.add('open'));
+  $('btn-search').addEventListener('click', () => { $('modal-search').classList.add('open'); renderSearchModal(); renderMarksModal(); setTimeout(() => $('sr-input').focus(), 40); });
+  $('btn-export').addEventListener('click', () => $('modal-export').classList.add('open'));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => $(b.dataset.close).classList.remove('open')));
+
+  $('sr-tab-s').addEventListener('click', () => { $('sr-tab-s').classList.add('active'); $('sr-tab-m').classList.remove('active'); $('sr-panel-s').style.display = 'block'; $('sr-panel-m').style.display = 'none'; });
+  $('sr-tab-m').addEventListener('click', () => { $('sr-tab-m').classList.add('active'); $('sr-tab-s').classList.remove('active'); $('sr-panel-m').style.display = 'block'; $('sr-panel-s').style.display = 'none'; renderMarksModal(); });
+  $('sr-input').addEventListener('input', renderSearchModal);
+
+  $('btn-save-note').addEventListener('click', () => {
+    if (!pendingNoteTarget) return;
+    const { chapId, bidx } = pendingNoteTarget;
+    if (!state.marks[chapId]) state.marks[chapId] = {};
+    const cur = state.marks[chapId][bidx] || {};
+    cur.note = $('note-textarea').value.trim();
+    state.marks[chapId][bidx] = cur;
+    saveMarks();
+    $('modal-note').classList.remove('open');
+    renderChapter();
+    showToast('Note saved!');
+  });
+
+  // Upload tabs & dropzone
+  $('tab-up-file').addEventListener('click', () => { $('tab-up-file').classList.add('active'); $('tab-up-paste').classList.remove('active'); $('panel-up-file').style.display = 'block'; $('panel-up-paste').style.display = 'none'; });
+  $('tab-up-paste').addEventListener('click', () => { $('tab-up-paste').classList.add('active'); $('tab-up-file').classList.remove('active'); $('panel-up-paste').style.display = 'block'; $('panel-up-file').style.display = 'none'; });
+  $('file-dropzone').addEventListener('click', () => $('file-input').click());
+  $('file-input').addEventListener('change', e => { if (e.target.files[0]) handleFileUpload(e.target.files[0]); e.target.value = ''; });
+  $('file-dropzone').addEventListener('dragover', e => e.preventDefault());
+  $('file-dropzone').addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]); });
+
+  $('btn-load-paste').addEventListener('click', () => {
+    const title = $('paste-title').value.trim() || 'Pasted Notes';
+    const raw = $('paste-body').value.trim();
+    if (!raw) { showToast('Please paste some text first.'); return; }
+    const newChap = {
+      id: 'paste-' + Date.now(), edition: '📝 Pasted Notes', kicker: 'Custom Text',
+      title, subtitle: 'Loaded into the AM Universe Reader.',
+      blocks: raw.split(/\n\s*\n/).map(t => ({ type: 'p', text: t.trim() })).filter(b => b.text)
+    };
+    state.chapters.unshift(newChap);
+    state.activeChapId = newChap.id;
+    saveUploadedBook(newChap);
+    $('modal-upload').classList.remove('open');
+    renderNav();
+    switchView('reader-view');
+    showToast(`Loaded "${title}"!`);
+  });
+
+  // Catalog controls
+  $('cat-search').addEventListener('input', renderCatalogView);
+  $('cat-filter').addEventListener('change', renderCatalogView);
+  $('cat-country').addEventListener('change', e => {
+    state.amazonCountry = e.target.value;
+    try { localStorage.setItem('aamway_country', state.amazonCountry); } catch(err) {}
+    renderCatalogView();
+    showToast(`Amazon links updated to amazon.${state.amazonCountry}`);
+  });
+
+  // Export PDF / MD
+  $('btn-print-cur').addEventListener('click', () => { $('modal-export').classList.remove('open'); switchView('reader-view'); setTimeout(() => window.print(), 120); });
+  $('btn-print-all').addEventListener('click', () => {
+    $('modal-export').classList.remove('open');
+    const pa = $('print-all-container');
+    pa.innerHTML = `<h1 style="font-family:Georgia,serif;">Aam Way — Complete 7-Edition Encyclopedia</h1>` +
+      state.chapters.map(c => `<h2>${escapeHtml(c.title)}</h2>` + c.blocks.map(b => b.text ? `<p>${escapeHtml(b.text)}</p>` : '').join('')).join('');
+    $('reader-view').style.display = 'none';
+    pa.style.display = 'block';
+    window.print();
+    setTimeout(() => { pa.style.display = 'none'; $('reader-view').style.display = ''; }, 300);
+  });
+  $('btn-dl-md').addEventListener('click', downloadMarkdown);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '')) return;
+    if (e.key === '/') { e.preventDefault(); $('btn-search').click(); }
+    if (state.view === 'am-universe-view') {
+      if (e.key === '+' || e.key === '=') zoomAt(mdims.W / 2, mdims.H / 2, 1.3);
+      if (e.key === '-') zoomAt(mdims.W / 2, mdims.H / 2, 1 / 1.3);
+      if (e.key === '0') { state.selectedNodeId = null; renderMap(); animateViewTo(mfit.k, mfit.x, mfit.y, 400); }
+    }
+  });
+
+  // ==================== INITIALIZE ====================
+  renderCatChips();
+  renderNav();
+  renderMap();
+  loadUploadedBooks().then(books => {
+    if (books.length) {
+      books.forEach(b => { if (!state.chapters.some(c => c.id === b.id)) state.chapters.unshift(b); });
+      renderNav();
+    }
+  });
+})();
+</script>
+</body>
+</html>
